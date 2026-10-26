@@ -1,16 +1,16 @@
 # Final Project
 
-**Team Number:**
+**Team Number: 9**
 
-**Team Name:**
+**Team Name: MiniMix**
 
-| Team Member Name | Email Address       |
-|------------------|---------------------|
-| [Name 1]         | [Email 1]           |
-| [Name 2]         | [Email 2]           |
-| [Name 3]         | [Email 3]           |
+| Team Member Name | Email Address                                                                  |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                       |
+| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                       |
+| Alekha Malhotra  | [**[alekham@engineering.upenn.edu](mailto:alekham@engineering.upenn.edu)**] |
 
-**GitHub Repository URL:**
+**GitHub Repository URL: **[github.com/upenn-embedded/ese5190f26-final-t09](https://github.com/upenn-embedded/ese5190f26-final-t09.git)****
 
 **GitHub Pages Website URL:** [for final submission]*
 
@@ -18,11 +18,39 @@
 
 ### 1. Abstract
 
+Our project aims to create a mini DJ board providing the ability to mix songs, transition and add audio effects on a smaller scale. At one time, the user is able to mix 2 preloaded songs, start and stop each with a button, and will use a potentiometer to control the volume of each, providing the feeling of a real DJ board knob. A slider will be integrated to allow for transitions between songs, and an IMU will provide DJs the ability to filter the song for only low/high freq. To keep track of their mix, an LED display board will reflect changes to through, transitions and sound effects visually.
+
+**Requirements**:
+
+* Interrupt - button
+  Pushbutton inputs for immediate track start/stop (triggers)
+* Timer - duty cycle for led brightness
+  Debounce timing and LED display rates
+* Signal conditioning: Op-amp summing amplifier and active RC High-pass/ Low-pass filter stages
+* IMU - I2C
+  Motion detection for audio filter path selection
+* ADC - potentiometer
+  Rotary and sliding potentiometer for volume control and crossfading
+
 ### 2. Motivation
+
+Commercial DJ equipment is often bulky, expensive, and a steep learning curve for beginners looking for a simple portable device. While software-only DJ applications exist on laptops and mobile devices, they lack the satisfying feedback of physical knobs, sliders, and buttons.
+
+This project addresses the limitations by creating an affordable, compact hardware DJ console. By pairing physical controls (knobs, crossfader buttons) with interactive motion gestures (via IMU) and immediate visual feedback on an LED. It  provides a fully interactive audio mixing experience in a self contained, low-cost hardware package.
 
 ### 3. System Block Diagram
 
+![1792976645550](image/README/1792976645550.png)
+
 ### 4. Design Sketches
+
+Top Down:
+
+![1792976655284](image/README/1792976655284.png)
+
+Side View:
+
+![1792976681390](image/README/1792976681390.png)
 
 ### 5. Software Requirements Specification (SRS)
 
@@ -30,14 +58,24 @@
 
 Here, you will define any special terms, acronyms, or abbreviations you plan to use for hardware
 
+* ADC: Analog-to-Digital Converter
+* DAC: Digital-to-Analog Converter
+* IMU: Inertial Measurement Unit
+* I2C: Inter-Integrated Circuit
+* PWM: Pulse-Width Modulation
+* UART: Universal Asynchronous Receiver/Transmitter
+* Crossfading: Gradually transitioning between two audio tracks by decreasing the volume of one track while increasing the volume of the other.
+
 **5.2 Functionality**
 
-| ID     | Description                                                                                                                                                                                                              |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SRS-01 | The IMU 3-axis acceleration will be measured with 16-bit depth every 100 milliseconds +/-10 milliseconds                                                                                                                 |
-| SRS-02 | The distance sensor shall operate and report values at least every .5 seconds.                                                                                                                                           |
-| SRS-03 | Upon non-nominal distance detected (i.e., the trap mechanism has changed at least 10 cm from the nominal range), the system shall be able to detect the change and alert the user in a timely manner (within 5 seconds). |
-| SRS-04 | Upon a request from the user, the system shall get an image from the internal camera and upload the image to the user system within 10s.                                                                                 |
+| ID     | Description                                                                                                                                                                                      |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| SRS-01 | Audio Playback: The system shall independently start and stop two preloaded audio tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. |
+| SRS-02 | Volume Control: The system shall read two rotary potentiometers through the ADC at least 20 times per second to control the volume of each track independently.                                  |
+| SRS-03 | Crossfading: The system shall read the linear potentiometer at least 20 times per second to adjust the relative volumes of the two tracks, enabling smooth transitions between songs.            |
+| SRS-04 | Motion-Controlled Filtering: The system shall read IMU data through I2C at least 10 times per second to switch between normal, low-pass, and high-pass audio filtering modes.                    |
+| SRS-05 | LED Feedback: The system shall update its LED display at least 10 times per second to indicate playback status, volume levels, and filtering modes.                                              |
+| SRS-06 | Button Debouncing: The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs.                                                                   |
 
 ### 6. Hardware Requirements Specification (HRS)
 
@@ -45,29 +83,50 @@ Here, you will define any special terms, acronyms, or abbreviations you plan to 
 
 Here, you will define any special terms, acronyms, or abbreviations you plan to use for hardware
 
+**ABS filament - Acrylonitrile Butadiene Styrene filament**
+
 **6.2 Functionality**
 
-| ID     | Description                                                                                                                        |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| HRS-01 | A distance sensor shall be used for obstacle detection. The sensor shall detect obstacles at a maximum distance of at least 10 cm. |
-| HRS-02 | A noisemaker shall be inside the trap with a strength of at least 55 dB.                                                           |
-| HRS-03 | An electronic motor shall be used to reset the trap remotely and have a torque of 40 Nm in order to reset the trap mechanism.      |
-| HRS-04 | A camera sensor shall be used to capture images of the trap interior. The resolution shall be at least 480p.                       |
+| ID     | Description                                                                                                                                                                       |
+| ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HRS-01 | ATMega328PB microcontroller shall operate at 16MHz powered on a 5V regulated power rail with a 3.3V LDO converter supplying low-voltage rails                                     |
+| HRS-02 | Summing amplifier at unity gain shall combine analog audio outputs from two DFRobot DFR0299 MP3 modules into a single audio path without clipping                                 |
+| HRS-03 | Active 2nd order low pass and high pass filter stages with cutoff frequency 1kHz and attenuation roll-off rate -12dB/octave                                                       |
+| HRS-04 | IMU shall communicate with ATMega328PB via I2C at a minimum clock rate of 100KHz                                                                                                  |
+| HRS-05 | Sliding potentiometer powered across 3.3V reference line and rotary potentiometer on 5V rail shall connect microcontroller to ADC channel to control crossfading and channel gain |
+| HRS-06 | Final filtered output shall drive a speaker through and amplifier circuit delivering minimum power output of 1.0W RMS                                                             |
+| HRS-07 | Custom 3D printed ABS plastic enclosure of minimum 2mm wall thickness shall house all system components                                                                           |
 
 ### 7. Bill of Materials (BOM)
 
+[BOM](https://docs.google.com/spreadsheets/d/1csI7VY_IUhSl9WlaCtv5fx0PjhKj0Sj1aeoUUDmzsQE/edit?usp=sharing)
 
 ### 8. Final Demo Goals
 
+For our final demonstration, we will place both wireless controllers next to a laptop running our DJ application.
+
+We will demonstrate the following sequence:
+
+1. Power on device and select songs
+2. Press Button 1 to start Track A from the DFPlayer MP3 module using the play button on Deck A.
+3. Press button 2 to start Track B independently using Deck B.
+4. Rotate the potentiometers to adjust the relative volumes of the two tracks
+5. Slide Linear Potentiometer left and right to demonstrate smooth transitions, a simple mix.
+6. IMU filtering demonstration to show how movement can change the frequency filtering for each song
+7. Trigger sound effects from each deck.
+8. Show the LED indicators and OLED displays updating during playback (track changes, current volume levels, triggers, filtering modes).
+9. Push button to halt tracks, and bring back system to standby state
+
+The demonstration will highlight the system's ability to handle simultaneous input from two independent wireless controllers.
 
 ### 9. Sprint Planning
 
-| Milestone  | Functionality Achieved | Distribution of Work |
-| ---------- | ---------------------- | -------------------- |
-| Sprint #1  |                        |                      |
-| Sprint #2  |                        |                      |
-| MVP Demo   |                        |                      |
-| Final Demo |                        |                      |
+| Milestone  | Functionality Achieved                                                                                                                                                    | Distribution of Work                                                                                                                                                                                                                          |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sprint #1  | ATMega328PB on breadboard, GPIO interrupt configurations for buttons, ADC reading of rotary and sliding potentiometer, UART communication test with both DFPlayer modules | -Implement GPIO interrupts and core state machines: Aditri<br />-Configures Dual hardware lines for track playback control on MP3 modules: Alekha<br />-Programs ADC channel for potentiometers, measures design sketch footprints: Charlotte |
+| Sprint #2  | IMU integration via I2C; summing amplifier prototyping, high-pass/ low-pass filter circuit assembly on breadboard, CAD modeling                                           | -Integrates I2C communication for IMU to process gesture tilt angles: Charlotte<br />-Hardware build op amp summing amplifier, filter circuits: Aditri <br />- Design 3D CAD model for dj deck and component cutouts: Alekha                 |
+| MVP Demo   | Functional prototyping playing tracks via DFPlayers, mixing gain via potentiometers and crossfaders sliders, display status on LED Matrix, and test in a 3D printed base  | - Merges control inputs and summing amplifier: Aditri<br />- Incorporate LED Matrix to reflect inputs: Alekha<br />- Hardware Prototype: Charlotte                                                                                            |
+| Final Demo | Fully assembled mini DJ board in a 3D printed housing with custom knobs, verified motion controls, analog filters, visual feedback and full SRS/HRS compliance            | - Verify analog filters and and inputs: Alekha<br />- Completed 3D Printed/Laser Cut enclosure with hardware: Aditri<br />- Verify output LED and Speaker: Charlotte                                                                          |
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
@@ -115,6 +174,4 @@ If you’ve never made a GitHub pages website before, you can follow this webpag
 
 ### 4. Conclusion
 
-
 ## References
-
