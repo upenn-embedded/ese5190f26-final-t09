@@ -40,7 +40,7 @@ This project addresses the limitations by creating an affordable, compact hardwa
 
 ### 3. System Block Diagram
 
-![1792976645550](image/README/1792976645550.png)
+![1792981474547](image/README/1792981474547.png)
 
 ### 4. Design Sketches
 
