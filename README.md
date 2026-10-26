@@ -114,7 +114,7 @@ We will demonstrate the following sequence:
 5. Slide Linear Potentiometer left and right to demonstrate smooth transitions, a simple mix.
 6. IMU filtering demonstration to show how movement can change the frequency filtering for each song
 7. Trigger sound effects from each deck.
-8. Show the LED indicators and OLED displays updating during playback (track changes, current volume levels, triggers, filtering modes).
+8. Show the LED displays updating during playback (track changes, current volume levels, triggers, filtering modes).
 9. Push button to halt tracks, and bring back system to standby state
 
 The demonstration will highlight the system's ability to handle simultaneous input from two independent wireless controllers.
