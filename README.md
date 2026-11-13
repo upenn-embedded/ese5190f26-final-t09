@@ -4,10 +4,10 @@
 
 **Team Name: MiniMix**
 
-| Team Member Name | Email Address                                                                  |
-| ---------------- | ------------------------------------------------------------------------------ |
-| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                       |
-| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                       |
+| Team Member Name | Email Address                                                                    |
+| ---------------- | -------------------------------------------------------------------------------- |
+| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                         |
+| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                         |
 | Alekha Malhotra  | [**[alekham@engineering.upenn.edu](mailto:alekham@engineering.upenn.edu)**] |
 
 **GitHub Repository URL: **[github.com/upenn-embedded/ese5190f26-final-t09](https://github.com/upenn-embedded/ese5190f26-final-t09.git)****
@@ -147,23 +147,39 @@ The demonstration will highlight the system's ability to handle simultaneous inp
 
 ### Current state of project
 
-
 *** What state is the project in right now?
 
-* How the tasks fit into your end goal
-* Hardware status - have you purchased everything you need (plus backups)? Is everything working right?
+* Software Status
+
+  * SRS-06 Button Debouncing
+    Track Start/ Stop Triggers - Pin change interrupts paired with Timer0 OTC tick provide non-blocking 30ms debouncing, and immediate track state changes
+  * SRS-02 Volume Control by Rotary Potentiometer
+    Single conversion ADC samples two 5V rotary potentiometers at 25Hz to independently scale each track volume (0-30)
+  * SRS-03 Crossfading by Sliding Potentiometer
+    Single conversion ADC samples the 3.3V sliding potentiometer to blend relative volumes of A and B
+* Hardware status
+
+  * HRS-05 Potentiometer ADC interface
+    Single conversion ADC reads 5V rotary potentiometer and 3.3V slider potentiometer
 
 **
 
 ### Next week's plan
 
-
 *** A brief description of the task
 
-* Estimated time
-* Assigned team member
-* Definition of “done”.
-* Detailed description (optional)
+* Software Status
+
+  * SRS 04 Motion Controlled Filtering (Aditri Schar)
+    Map tilt thresholds to discrete filter states, and drive GPIO to select active audio filter path
+  * SRS-01 Audio Playback (if part arrives)
+    Connect existing volume, crossfader and button state logic to Dual-UART integration of the DFPlayer Mini MP3 modules
+* Hardware Status
+
+  * HRS 04 IMU Communicate with ATMega328PB (Charlotte Lew )
+    Verify register reads ACK/ NACK framing via UART and Salae logic analyzer
+  * HRS 03 2nd order low/ high pass audio filters (Alekha Malhotra)
+    Assemble circuit on breadboard and verify cutoff frequencies using oscilloscope
 
 **
 
