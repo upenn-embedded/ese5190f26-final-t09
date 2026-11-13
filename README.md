@@ -134,9 +134,38 @@ The demonstration will highlight the system's ability to handle simultaneous inp
 
 ### Last week's progress
 
+*** Updates & proof of work for tasks:
+
+* Images, videos
+* GitHub commits
+* Mini-reports on debugging and development activities
+* Anything you observed or discovered throughout the work that is relevant to the project
+* At least 1x HW and 1x SW requirement is verified per sprint
+* Use measurement tools to compare and verify operation.
+
+**
+
 ### Current state of project
 
+
+*** What state is the project in right now?
+
+* How the tasks fit into your end goal
+* Hardware status - have you purchased everything you need (plus backups)? Is everything working right?
+
+**
+
 ### Next week's plan
+
+
+*** A brief description of the task
+
+* Estimated time
+* Assigned team member
+* Definition of “done”.
+* Detailed description (optional)
+
+**
 
 ## Sprint Review #2
 
