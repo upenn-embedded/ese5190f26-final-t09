@@ -11,12 +11,74 @@
 #define ROTARY_A 0
 #define ROTARY_B 1
 #define SLIDER   2
+#define DEBOUNCE_MS         30           // Debounce time in ms
 
 // Slider powered at 3.3V, ADC reference at 5V
 #define SLIDER_MAX 675
 
 uint8_t volume_A = 0;
 uint8_t volume_B = 0;
+
+// Track play state
+volatile uint8_t trackA_play = 0;
+volatile uint8_t trackB_play = 0;
+volatile uint16_t count = 0;    // ms
+volatile uint16_t last_press_A = 0;
+volatile uint16_t last_press_B = 0;
+
+void button_init(void){
+
+    // Configure PD2 (Track A) and PD3 (Track B) as inputs
+    DDRD &= ~((1 << DDD2) | (1 << DDD3));
+    PORTD |= (1 << PORTD2) | (1 << PORTD3);
+
+    // Enable pin changeinterrupts
+    PCMSK2 |= (1 << PCINT18) | (1 << PCINT19);
+    PCICR  |= (1 << PCIE2);
+}
+
+void timer0_init(void){
+    // Set Timer0 to CTC Mode (Mode 2) for 1ms ticks
+    TCCR0A |= (1 << WGM01);
+    TCCR0A &= ~(1 << WGM00);
+    TCCR0B &= ~(1 << WGM02);
+
+    // Reset counter
+    TCNT0 = 0;
+
+    // 1ms tick: (16MHz / 64) / 250 = 1000Hz
+    OCR0A = 249;
+
+    // Enable Timer0 Compare Match A interrupt
+    TIMSK0 |= (1 << OCIE0A);
+
+    // Start Timer0 divided by 64
+    TCCR0B &= ~(1 << CS02);
+    TCCR0B |= (1 << CS01) | (1 << CS00);
+}
+
+// Timer0 Compare Match A interrupt
+ISR(TIMER0_COMPA_vect)
+{
+    count += 1;  // Increment ms counter
+}
+
+// Check for button presses
+ISR(PCINT2_vect)
+{
+    // Track A button is pressed, PD2 low 
+    if (!(PIND & (1 << PIND2)) && (count - last_press_A >= DEBOUNCE_MS)) {
+        trackA_play ^= 1;   // Toggle play
+        last_press_A = count;   // Reset debounce timer
+    }
+
+    // Track B button is pressed, PD3 low
+    if (!(PIND & (1 << PIND3)) && (count - last_press_B >= DEBOUNCE_MS)) {
+        trackB_play ^= 1;   
+        last_press_B = count;
+    }
+}
+
 
 // Initialize ADC
 void ADC_init(void)
@@ -81,6 +143,9 @@ int main(void)
 {
     uart_init();
     ADC_init();
+    button_init();
+    timer0_init();
+    sei();  // Enable global interrupts
 
     printf("MiniMix Volume Control Started\r\n");
 
@@ -91,7 +156,15 @@ int main(void)
         printf("Track A: %u | Track B: %u\r\n",
                (unsigned int)volume_A,
                (unsigned int)volume_B);
+        
+        printf("Play A: %u (Vol: %u) | Play B: %u (Vol: %u)\r\n",
+               (unsigned int)trackA_play,
+               (unsigned int)volume_A,
+               (unsigned int)trackB_play,
+               (unsigned int)volume_B);
 
         _delay_ms(40);
     }
+
+    return 0;
 }
