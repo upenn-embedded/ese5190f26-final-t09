@@ -152,6 +152,10 @@ Slide Potentiometer (3.3V):
 
 Video showing Serial Montior output depicting volume changing with individual rotary potentiometer changes, sliding potentiometer causing both to change, and push buttons changing play state from pause (0) to play (1): [https://drive.google.com/file/d/1R-LRVd2xwCVS156AuxXUSCnNqPwCXxBm/view?usp=sharing](https://drive.google.com/file/d/1R-LRVd2xwCVS156AuxXUSCnNqPwCXxBm/view?usp=sharing)
 
+Verification of ADC sampling rate: Based on SRS all ADC sampling should be over 20Hz. They are approximately 25Hz based on the delays written to the monitor between sampling of each pin: 
+
+![1794613285244](image/README/1794613285244.png)
+
 
 ### Current state of project
 
