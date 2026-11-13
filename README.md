@@ -4,10 +4,10 @@
 
 **Team Name: MiniMix**
 
-| Team Member Name | Email Address                                                                    |
-| ---------------- | -------------------------------------------------------------------------------- |
-| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                         |
-| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                         |
+| Team Member Name | Email Address                                                                  |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                       |
+| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                       |
 | Alekha Malhotra  | [**[alekham@engineering.upenn.edu](mailto:alekham@engineering.upenn.edu)**] |
 
 **GitHub Repository URL: **[github.com/upenn-embedded/ese5190f26-final-t09](https://github.com/upenn-embedded/ese5190f26-final-t09.git)****
@@ -134,20 +134,26 @@ The demonstration will highlight the system's ability to handle simultaneous inp
 
 ### Last week's progress
 
-*** Updates & proof of work for tasks:
+Progress created: 
 
-* Images, videos
-* GitHub commits
-* Mini-reports on debugging and development activities
-* Anything you observed or discovered throughout the work that is relevant to the project
-* At least 1x HW and 1x SW requirement is verified per sprint
-* Use measurement tools to compare and verify operation.
+This week our progress involved completing SRS-02, 03, and 06 and HRS-05 (detailed in current state of the project). These include introducing push buttons to start and stop songs, rotary potentiometers to control the volume and a sliding potentiometer as a crossfader. These components have been integrated onto the breadboard with the ATmega328PB, and using the ADC and GPIO pins are altering the status of volume and play/pause variables in our code, that will be integrated with the DFplayer module once it arrives. This shows that our analog inputs are working well our only concern is integrating it with the player module once it arrives.
 
-**
+HW Requirement Verified: (HRS-05)
+
+Verification using the Multimeter that the ADC is read on a 3.3V line and the rotary potentiometer is read on the 5V line:
+
+5V reading (rotary potentiometer)): ![1794612122983](image/README/1794612122983.png)
+
+Slide Potentiometer (3.3V):
+
+![1794612148037](image/README/1794612148037.png)
+
+
+
+Video showing Serial Montior output depicting volume changing with individual rotary potentiometer changes, sliding potentiometer causing both to change, and push buttons changing play state from pause (0) to play (1): [https://drive.google.com/file/d/1R-LRVd2xwCVS156AuxXUSCnNqPwCXxBm/view?usp=sharing](https://drive.google.com/file/d/1R-LRVd2xwCVS156AuxXUSCnNqPwCXxBm/view?usp=sharing)
+
 
 ### Current state of project
-
-*** What state is the project in right now?
 
 * Software Status
 
@@ -162,26 +168,22 @@ The demonstration will highlight the system's ability to handle simultaneous inp
   * HRS-05 Potentiometer ADC interface
     Single conversion ADC reads 5V rotary potentiometer and 3.3V slider potentiometer
 
-**
+At the moment, we have focused on introducing controls for the songs from the DFPlayer module as we wait on the hardware. The tasks executed this week introduced volume,transitions and start/stop controls for the songs, stored as variables that will be inputted into the DFPlayer module once received. All the hardware has been ordered, and until the hardware arrives we have focused on using alternatives available at Detkin/BE Labs that are meeting our current needs and require minimal changes to be replaced.
 
 ### Next week's plan
-
-*** A brief description of the task
 
 * Software Status
 
   * SRS 04 Motion Controlled Filtering (Aditri Schar)
-    Map tilt thresholds to discrete filter states, and drive GPIO to select active audio filter path
-  * SRS-01 Audio Playback (if part arrives)
-    Connect existing volume, crossfader and button state logic to Dual-UART integration of the DFPlayer Mini MP3 modules
+    Map tilt thresholds to discrete filter states, and drive GPIO to select active audio filter path (estimated time 2 hours)
+  * SRS-01 Audio Playback (if part arrives - all team members)
+    Connect existing volume, crossfader and button state logic to Dual-UART integration of the DFPlayer Mini MP3 modules (estimated time 5 hours)
 * Hardware Status
 
   * HRS 04 IMU Communicate with ATMega328PB (Charlotte Lew )
-    Verify register reads ACK/ NACK framing via UART and Salae logic analyzer
+    Verify register reads ACK/ NACK framing via UART and Salae logic analyzer (estimated time 3 hours)
   * HRS 03 2nd order low/ high pass audio filters (Alekha Malhotra)
-    Assemble circuit on breadboard and verify cutoff frequencies using oscilloscope
-
-**
+    Assemble circuit on breadboard and verify cutoff frequencies using oscilloscope (estimated time 3 hours)
 
 ## Sprint Review #2
 

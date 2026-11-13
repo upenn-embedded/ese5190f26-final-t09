@@ -8,6 +8,7 @@
 #include <stdio.h>
 #include "uart.h"
 #include <avr/interrupt.h>
+#include <util/atomic.h>
 
 #define ROTARY_A 0
 #define ROTARY_B 1
@@ -140,6 +141,9 @@ void update_volumes(void)
                slider / SLIDER_MAX;
 }
 
+
+
+
 int main(void)
 {
     uart_init();
@@ -164,7 +168,7 @@ int main(void)
                (unsigned int)trackB_play,
                (unsigned int)volume_B);
 
-        _delay_ms(40);
+        _delay_ms(30);
     }
 
     return 0;
