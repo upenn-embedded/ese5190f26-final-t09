@@ -7,6 +7,7 @@
 #include <stdint.h>
 #include <stdio.h>
 #include "uart.h"
+#include <avr/interrupt.h>
 
 #define ROTARY_A 0
 #define ROTARY_B 1
