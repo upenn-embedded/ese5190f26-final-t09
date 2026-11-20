@@ -190,15 +190,15 @@ At the moment, we have focused on introducing controls for the songs from the DF
 
 ### Last week's progress
 
-This week we completed SRS-01, HRS-02, HRS-03, HRS-04, and HRS-06, and finalized HRS-01, SRS-02 and SRS-06 by integrating Sprint 1 controls with real audio hardware (detailed below). Push buttons and rotary potentiometers now control two DFPlayer Mini (DFR0299) MP3 modules loaded with FAT32 microSD cards (0001.mp3, 0002.mp3 in /mp3) via dual hardware UART on the ATmega328PB (USART0 for Deck A, USART1 for Deck B). Both audio signals pass through a TLV2462CP inverting summing amplifier (18 k$\Omega$ feedback resistor for 1.8x gain to boost volume, two 10 k$\Omega$ input resistors, two 10 $\mu$F DC-blocking coupling capacitors, and two 1 $\mu$F filtering capacitors), followed by active 2nd-order low/high-pass filters (1 kHz cutoff, -12 dB/octave roll-off) and a 5V speaker amplifier module driving a temporary 4 $\Omega$, 3 W Detkin test speaker (reserving our AS07108PO-WR-R speaker, DigiKey 668-1125-ND, for the final build). We also verified 100 kHz I2C communication with the 3.3V LSM6DS0 IMU (0x6B).
+This week we completed SRS-01, HRS-02, HRS-03, HRS-04, and HRS-06, and finalized HRS-01, SRS-02 and SRS-06 by integrating Sprint 1 controls with real audio hardware (detailed below). Push buttons and rotary potentiometers now control two DFPlayer Mini (DFR0299) MP3 modules loaded with FAT32 microSD cards (0001.mp3, 0002.mp3 in /mp3) via dual hardware UART on the ATmega328PB (USART0 for Deck A, USART1 for Deck B). Both audio signals pass through a TLV2462CP inverting summing amplifier 18k $\Omega$ feedback resistor for 1.8x gain to boost volume, two 10k $\Omega$ input resistors, two 10 $\mu$F DC-blocking coupling capacitors, and two $1 \mu$F filtering capacitors, followed by active 2nd-order low/high-pass filters (1 kHz cutoff, -12 dB/octave roll-off) and a 5V speaker amplifier module driving a temporary 4 $\Omega$, 3 W Detkin test speaker (reserving our AS07108PO-WR-R speaker, DigiKey 668-1125-ND, for the final build). We also verified 100 kHz I2C communication with the 3.3V LSM6DS0 IMU (0x6B).
 
-Video showing the audio chain working:
+Video showing the audio chain working:  
 [https://drive.google.com/file/d/1p3w2G4brcnSmfvNz1_kMi0C0zU6KmUAq/view?usp=sharing](https://drive.google.com/file/d/1p3w2G4brcnSmfvNz1_kMi0C0zU6KmUAq/view?usp=sharing)
 
-MPLAB Verification:
+MPLAB Verification:  
 [https://drive.google.com/file/d/1KKppshyyz4hW-EUymDB7rnj3VKCJOLxQ/view?usp=sharing](https://drive.google.com/file/d/1KKppshyyz4hW-EUymDB7rnj3VKCJOLxQ/view?usp=sharing)
 
-Power Rail Verification 
+Power Rail Verification  
 5V
 ![5V](image/README/5V.jpeg)
 
@@ -209,24 +209,24 @@ Power Rail Verification
 
 * Software Status
 
-  * SRS-01 Audio Playback
+  * SRS-01 Audio Playback  
     Dual-UART (USART0/USART1) control of two DFPlayer Minis playing microSD MP3s, with pushbutton interrupts independently starting/pausing both tracks simultaneously
-  * SRS-02 Volume Control by Rotary Potentiometer (finalized)
+  * SRS-02 Volume Control by Rotary Potentiometer (finalized)  
     5V rotary potentiometer ADC values scale to DFPlayer volume (0–30), transmitting UART commands only on value changes
-  * SRS-06 Button Debouncing (finalized)
+  * SRS-06 Button Debouncing (finalized)  
     30ms Timer0 interrupt debounce verified with live DFPlayer UART commands with zero repeated or missed triggers
 
 * Hardware status
 
-  * HRS-01 Microcontroller & Power Rails
+  * HRS-01 Microcontroller & Power Rails  
     ATmega328PB running at 16 MHz on a 5V regulated rail with a 3.3V LDO regulator supplying the slide potentiometer and IMU
-  * HRS-02 Summing Amplifier
-    TLV2462CP inverting summing amplifier (18 k$\Omega$ feedback, 10 k$\Omega$ inputs, 10 $\mu$F coupling, 1 $\mu$F filtering) mixes and boosts both DFPlayer outputs without clipping
-  * HRS-03 2nd-Order Low/High-Pass Filters
+  * HRS-02 Summing Amplifier  
+    TLV2462CP inverting summing amplifier (18k $\Omega$ feedback, 10k $\Omega$ inputs, 10 $\mu$F coupling, $1 \mu$F filtering) mixes and boosts both DFPlayer outputs without clipping
+  * HRS-03 2nd-Order Low/High-Pass Filters  
     Active 2nd-order low-pass and high-pass filters (1 kHz cutoff, -12 dB/octave) integrated between the summing and speaker amplifiers
-  * HRS-05 Potentiometer ADC Interface
+  * HRS-05 Potentiometer ADC Interface  
     5V rotary pots and 3.3V slide pot wired on breadboard; rotary pots control live audio while slide pot integration is pending
-  * HRS-06 Speaker Amplifier
+  * HRS-06 Speaker Amplifier  
     Soldered amplifier module driven by filtered audio powering a temporary 4 $\Omega$, 3 W test speaker (saving AS07108PO-WR-R, DigiKey 668-1125-ND, for final build)
 
 **Design Note Change**
@@ -234,14 +234,14 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
 
 ### Next week's plan
 
-* Crossfading by Sliding Potentiometer (estimated time 1.5 hours) - Aditri Schar
+* Crossfading by Sliding Potentiometer (estimated time 1.5 hours) - Aditri Schar  
   ADC logic is tested in isolation (done)
   Integrate 3.3V slide potentiometer ADC scaling with live dual-DFPlayer UART volume commands
-* IMU Communication (estimated time 3 hours) - Charlotte Lew
-  3.3V LSM6DS0 IMU wired to TWI0 (PC4/PC5) (done - reading X, Y, Z values) 
-  Verify 100 kHz I2C register reads (Saleae Logic Analyzer)
+* IMU Communication (estimated time 3 hours) - Charlotte Lew  
+  3.3V LSM6DS0 IMU wired to TWI0 (PC4/PC5) (done - reading X, Y, Z values)  
+  Verify 100 kHz I2C register reads (Saleae Logic Analyzer)  
   Map IMU gesture/tilt thresholds to UART next/previous track commands on the DFPlayer modules
-* LED Feedback (estimated time 2 hours) - Alekha Malhotra
+* LED Feedback (estimated time 2 hours) - Alekha Malhotra  
   Display playback status, volume levels, and track state on the LED matrix at >= 10 Hz for the MVP demo
 
 ## MVP Demo
