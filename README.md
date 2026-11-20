@@ -134,7 +134,7 @@ The demonstration will highlight the system's ability to handle simultaneous inp
 
 ### Last week's progress
 
-Progress created: 
+Progress created:
 
 This week our progress involved completing SRS-02, 03, and 06 and HRS-05 (detailed in current state of the project). These include introducing push buttons to start and stop songs, rotary potentiometers to control the volume and a sliding potentiometer as a crossfader. These components have been integrated onto the breadboard with the ATmega328PB, and using the ADC and GPIO pins are altering the status of volume and play/pause variables in our code, that will be integrated with the DFplayer module once it arrives. This shows that our analog inputs are working well our only concern is integrating it with the player module once it arrives.
 
@@ -148,14 +148,11 @@ Slide Potentiometer (3.3V):
 
 ![1794612148037](image/README/1794612148037.png)
 
-
-
 Video showing Serial Montior output depicting volume changing with individual rotary potentiometer changes, sliding potentiometer causing both to change, and push buttons changing play state from pause (0) to play (1): [https://drive.google.com/file/d/1R-LRVd2xwCVS156AuxXUSCnNqPwCXxBm/view?usp=sharing](https://drive.google.com/file/d/1R-LRVd2xwCVS156AuxXUSCnNqPwCXxBm/view?usp=sharing)
 
-Verification of ADC sampling rate: Based on SRS all ADC sampling should be over 20Hz. They are approximately 25Hz based on the delays written to the monitor between sampling of each pin: 
+Verification of ADC sampling rate: Based on SRS all ADC sampling should be over 20Hz. They are approximately 25Hz based on the delays written to the monitor between sampling of each pin:
 
 ![1794613285244](image/README/1794613285244.png)
-
 
 ### Current state of project
 
@@ -194,6 +191,16 @@ At the moment, we have focused on introducing controls for the songs from the DF
 ### Last week's progress
 
 ### Current state of project
+
+*Screen Recording and Video of Current Project:*
+
+Screen Recording:
+
+[https://drive.google.com/file/d/1KKppshyyz4hW-EUymDB7rnj3VKCJOLxQ/view?usp=sharing](https://drive.google.com/file/d/1KKppshyyz4hW-EUymDB7rnj3VKCJOLxQ/view?usp=sharing)
+
+Video:
+
+[https://drive.google.com/file/d/1p3w2G4brcnSmfvNz1_kMi0C0zU6KmUAq/view?usp=sharing](https://drive.google.com/file/d/1p3w2G4brcnSmfvNz1_kMi0C0zU6KmUAq/view?usp=sharing)
 
 ### Next week's plan
 

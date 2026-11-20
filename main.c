@@ -7,6 +7,8 @@
 #include <stdio.h>
 #include "uart.h"
 #include <avr/interrupt.h>
+#include "i2c.h"
+#include "imu.h"
 
 #define ROTARY_A 0
 #define ROTARY_B 1
@@ -139,12 +141,12 @@ void update_volumes(void)
 {
     uint16_t rotaryA = ADC_read(ROTARY_A);
     uint16_t rotaryB = ADC_read(ROTARY_B);
+    uint16_t slider = ADC_read(SLIDER);
 
-    // Rotary potentiometer volume: 0 to 30 (DFPlayer range)
     volume_A = (uint32_t)rotaryA * 30 / 1023;
     volume_B = (uint32_t)rotaryB * 30 / 1023;
 
-    // TODO: crossfader (slider on PC2) not used yet
+    printf("Slider ADC: %u\r\n", (unsigned int)slider);
 }
 
 
@@ -260,6 +262,16 @@ int main(void)
     button_init();
     timer0_init();
     sei();  // Enable global interrupts
+    i2c_init(F_CPU, 100000UL);  // Initialize I2C at 100kHz
+    
+    int imu_status = IMU_init(0x6B); // Initialize IMU
+    if (imu_status == 0){
+        printf("IMU initialized\r\n");
+    }
+    else {
+        printf("IMU initialization failed:  %d\r\n", imu_status);
+    }
+    
 
     dfplayer_t dfA = { soft_tx_send, 0, 0, 255, 'A' };   // PD2 + pot A
     dfplayer_t dfB = { uart1_send,   0, 0, 255, 'B' };   // PD3 + pot B
@@ -269,7 +281,7 @@ int main(void)
     df_startup(&dfB);
 
     printf("MiniMix Volume Control Started\r\n");
-
+    IMU_Data_t imu_data;
     while (1)
     {
         update_volumes();
@@ -282,7 +294,26 @@ int main(void)
                (unsigned int)volume_A,
                (unsigned int)trackB_play,
                (unsigned int)volume_B);
+        if (imu_status == 0)
+        {
+            int read_status = IMU_getAll(&imu_data);
 
+            if (read_status == 0)
+            {
+                printf("IMU X: %d | Y: %d | Z: %d\r\n",
+                       (int)imu_data.acc_x,
+                       (int)imu_data.acc_y,
+                       (int)imu_data.acc_z);
+            }
+            else
+            {
+                printf("IMU read failed: %d\r\n", read_status);
+            }
+        }
+        else
+        {
+            printf("IMU not initialized: %d\r\n", imu_status);
+        }
         _delay_ms(30);
     }
 
