@@ -16,6 +16,12 @@
 // Slider powered at 3.3V, ADC reference at 5V
 #define SLIDER_MAX 675
 
+// DFPlayer A: software-serial TX pin -> DFPlayer A RX
+// CHANGE THESE to whatever pin DFPlayer A's RX is actually wired to
+#define DFA_DDR   DDRD
+#define DFA_PORT  PORTD
+#define DFA_BIT   PORTD4
+
 uint8_t volume_A = 0;
 uint8_t volume_B = 0;
 
@@ -32,7 +38,7 @@ void button_init(void){
     DDRD &= ~((1 << DDD2) | (1 << DDD3));
     PORTD |= (1 << PORTD2) | (1 << PORTD3);
 
-    // Enable pin changeinterrupts
+    // Enable pin change interrupts
     PCMSK2 |= (1 << PCINT18) | (1 << PCINT19);
     PCICR  |= (1 << PCIE2);
 }
@@ -63,7 +69,6 @@ ISR(TIMER0_COMPA_vect)
     count += 1;  // Increment ms counter
 }
 
-// Check for button presses
 // Check for button presses
 ISR(PCINT2_vect)
 {
@@ -134,25 +139,16 @@ void update_volumes(void)
 {
     uint16_t rotaryA = ADC_read(ROTARY_A);
     uint16_t rotaryB = ADC_read(ROTARY_B);
-    uint16_t slider = ADC_read(SLIDER);
 
-    if (slider > SLIDER_MAX)
-        slider = SLIDER_MAX;
+    // Rotary potentiometer volume: 0 to 30 (DFPlayer range)
+    volume_A = (uint32_t)rotaryA * 30 / 1023;
+    volume_B = (uint32_t)rotaryB * 30 / 1023;
 
-    // Rotary potentiometer volume: 0 to 30
-    uint8_t base_A = (uint32_t)rotaryA * 30 / 1023;
-    uint8_t base_B = (uint32_t)rotaryB * 30 / 1023;
-
-    // Crossfade between tracks
-    volume_A = (uint32_t)base_A *
-               (SLIDER_MAX - slider) / SLIDER_MAX;
-
-    volume_B = (uint32_t)base_B *
-               slider / SLIDER_MAX;
+    // TODO: crossfader (slider on PC2) not used yet
 }
 
 
-// NEW: DFPlayer on USART1 TX (PB3)
+// ---------------- DFPlayer B: hardware USART1 TX (PB3) ----------------
 void uart1_init(void)
 {
     UBRR1H = 0;
@@ -161,15 +157,46 @@ void uart1_init(void)
     UCSR1C = (1 << UCSZ11) | (1 << UCSZ10); // 8N1
 }
 
-// NEW
 void uart1_send(uint8_t b)
 {
     while (!(UCSR1A & (1 << UDRE1)));
     UDR1 = b;
 }
 
-// NEW: send one DFPlayer command
-void df_cmd(uint8_t cmd, uint16_t param)
+// ---------------- DFPlayer A: software serial TX ----------------
+void soft_tx_init(void)
+{
+    DFA_DDR  |= (1 << DFA_BIT);   // output
+    DFA_PORT |= (1 << DFA_BIT);   // UART idles high
+}
+
+// 9600 baud 8N1, bit time = 104 us
+void soft_tx_send(uint8_t b)
+{
+    uint8_t sreg = SREG;
+    cli();                         // keep bit timing clean (~1 ms per byte)
+
+    DFA_PORT &= ~(1 << DFA_BIT);   // start bit
+    _delay_us(104);
+
+    for (uint8_t i = 0; i < 8; i++) {   // data bits, LSB first
+        if (b & 0x01) DFA_PORT |=  (1 << DFA_BIT);
+        else          DFA_PORT &= ~(1 << DFA_BIT);
+        _delay_us(104);
+        b >>= 1;
+    }
+
+    DFA_PORT |= (1 << DFA_BIT);    // stop bit
+    _delay_us(104);
+
+    SREG = sreg;                   // re-enable interrupts between bytes
+}
+
+// ---------------- DFPlayer protocol (shared) ----------------
+typedef void (*tx_fn)(uint8_t);
+
+// Send one DFPlayer command over the given transmitter
+void df_cmd(tx_fn send, uint8_t cmd, uint16_t param)
 {
     uint8_t hi = param >> 8;
     uint8_t lo = param & 0xFF;
@@ -179,32 +206,67 @@ void df_cmd(uint8_t cmd, uint16_t param)
                          sum >> 8, sum & 0xFF, 0xEF};
 
     for (uint8_t i = 0; i < 10; i++)
-        uart1_send(frame[i]);
+        send(frame[i]);
+}
+
+// Per-player state
+typedef struct {
+    tx_fn   send;
+    uint8_t started;
+    uint8_t last_play;
+    uint8_t last_volume;
+    char    name;
+} dfplayer_t;
+
+void df_startup(dfplayer_t *p)
+{
+    df_cmd(p->send, 0x06, 0);   // volume 0
+    _delay_ms(50);
+    df_cmd(p->send, 0x16, 0);   // stop anything playing
+    _delay_ms(50);
+    df_cmd(p->send, 0x06, 5);   // volume 5
+    _delay_ms(100);
+}
+
+// Button state -> play / pause / resume, volume sent only on change
+void df_update(dfplayer_t *p, uint8_t play, uint8_t volume)
+{
+    if (play != p->last_play) {
+        if (play && !p->started) {
+            df_cmd(p->send, 0x12, 1);   // play /mp3/0001.mp3
+            p->started = 1;
+        } else if (play) {
+            df_cmd(p->send, 0x0D, 0);   // resume
+        } else {
+            df_cmd(p->send, 0x0E, 0);   // pause
+        }
+        p->last_play = play;
+    }
+
+    if (volume != p->last_volume) {
+        df_cmd(p->send, 0x06, volume);
+        printf("[POT %c] sent volume %u\r\n", p->name, (unsigned int)volume);  // DEBUG
+        p->last_volume = volume;
+    }
 }
 
 
 int main(void)
 {
     uart_init();
-    uart1_init();   // NEW
+    uart1_init();     // DFPlayer B
+    soft_tx_init();   // DFPlayer A
     ADC_init();
     button_init();
     timer0_init();
     sei();  // Enable global interrupts
 
-    // NEW: DFPlayer startup
-    _delay_ms(1000);            // let DFPlayer boot
-    df_cmd(0x06, 0);            // volume 0
-    _delay_ms(50);
-    df_cmd(0x16, 0);            // stop anything playing
-    _delay_ms(50);
-    df_cmd(0x06, 5);            // volume 5
-    _delay_ms(100);
+    dfplayer_t dfA = { soft_tx_send, 0, 0, 255, 'A' };   // PD2 + pot A
+    dfplayer_t dfB = { uart1_send,   0, 0, 255, 'B' };   // PD3 + pot B
 
-    // NEW: DFPlayer state
-    uint8_t started = 0;
-    uint8_t last_play = 0;
-    uint8_t last_volume = 255;  // NEW: forces first volume send
+    _delay_ms(1000);    // let both DFPlayers boot
+    df_startup(&dfA);
+    df_startup(&dfB);
 
     printf("MiniMix Volume Control Started\r\n");
 
@@ -212,30 +274,8 @@ int main(void)
     {
         update_volumes();
 
-        // NEW: PD3 button toggles trackB_play -> play / pause / resume
-        uint8_t play = trackB_play;
-        if (play != last_play) {
-            if (play && !started) {
-                df_cmd(0x12, 1);    // play /mp3/0001.mp3
-                started = 1;
-            } else if (play) {
-                df_cmd(0x0D, 0);    // resume
-            } else {
-                df_cmd(0x0E, 0);    // pause
-            }
-            last_play = play;
-        }
-
-        // NEW: pot B (with crossfader) sets DFPlayer volume, sent only on change
-        if (volume_B != last_volume) {
-            df_cmd(0x06, volume_B);
-            printf("[POT] sent volume %u\r\n", (unsigned int)volume_B);  // DEBUG
-            last_volume = volume_B;
-        }
-
-        printf("Track A: %u | Track B: %u\r\n",
-               (unsigned int)volume_A,
-               (unsigned int)volume_B);
+        df_update(&dfA, trackA_play, volume_A);
+        df_update(&dfB, trackB_play, volume_B);
 
         printf("Play A: %u (Vol: %u) | Play B: %u (Vol: %u)\r\n",
                (unsigned int)trackA_play,
