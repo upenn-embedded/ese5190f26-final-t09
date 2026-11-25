@@ -20,10 +20,10 @@ static int16_t make_s16(uint8_t lo, uint8_t hi)
 int IMU_init(uint8_t addr)
 {
     uint8_t id;
-    imu_address = addr; // 7-bit address: 0x6A or 0x6B
+    imu_address = addr; // 7-bit address:  0x6A
     if (i2c_read_register(addr, WHO_AM_I, &id) != I2C_OK) return 1;
     if (id != EXPECTED_ID) return 2;
-    // BDU=1, IF_INC=1. Keep other CTRL3_C bits at defaults.
+
     if (i2c_write_register(addr, CTRL3_C, 0x44) != I2C_OK) return 3;
     // Accelerometer: 104 Hz, +/-2g
     if (i2c_write_register(addr, CTRL1_XL, 0x40) != I2C_OK) return 4;

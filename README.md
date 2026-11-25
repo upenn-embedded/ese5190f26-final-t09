@@ -238,32 +238,32 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
 
 ## MVP Demo
 
-1. Show a system block diagram & explain the hardware implementation.
+1. **Block Diagram**
 
-![1795615837564](image/README/1795615837564.png)
+![1795645004957](image/README/1795645004957.png)The ATmega provides the 5V and 3.3V reference voltages needed for the inputs and outputs. The singular crossfader and the two rotary potentiometers are connected to ADC pins on the ATmega, and SPI and I2C connections are set up for the LCD and IMU respectively with the ATmega. Using a software UART on Pins PD4 and PD7, the ATMega communicates with both DFPlayer Modules, the the output of each modules is driven through a low pass RC filter to eliminate noise. Both outputs are used in a summing amplifier (TLV2462CP op-amp), from which the output is sent to a speaker amplifier connected to a 4ohm,3W speaker. 
 
-2. Explain your firmware implementation, including application logic and critical drivers you've written
-   Implementations:
+2. **Firmware**
 
    - LCD Display and Driver
      To communicate with the LCD over SPI, ST7735 is used, to decide what to display display.c is used and LCD_GFX.c decides how to draw on the LCD.
    - UART
-     uart.c communicated establishes the UART connection, where USART0 is used to communicate with the serial terminal, USART1 communicates with one DFPlayer and a software UART communicates with the second DFPlayer.
-   - IMU
-     - I2C
+     uart.c communicated establishes the UART connection, where USART0 is used to communicate with the serial terminal, and software UART communicates with both DFPlayer modules
+   - I2C/IMU
+     I2C is used to communicated with the IMU at 100kHz rate to read in acceleration information about the I2C positions.
    - Main
-3. Demo your device.
-4. Have you achieved most or all of your Software Requirements Specification (SRS)?
+     The main module controls output to each DFPlayer module through the 10 byte packet sent to each module. Main also receives the analog input from each volume control (rotary potentiometer) and the crossfader to determine individual and relative volumes. Main also reads in the IMU to choose the track and calls to the LCD to set the display.
 
-   1. Show how you collected data and the outcomes.
-   2. | ID     | Description                                                                                                                                                                                           | Update                                                                                                                   |
-      | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-      | SRS-01 | Audio Playback: The system shall independently start and stop two preloaded audio<br />tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | Complete                                                                                                                 |
-      | SRS-02 | Volume Control: The system shall read two rotary potentiometers through the ADC at least 20 times per<br /> second to control the volume of each track independently.                                 | Complete                                                                                                                 |
-      | SRS-03 | Crossfading: The system shall read the linear potentiometer at least 20 times per second to<br />adjust the relative volumes of the two tracks, enabling smooth transitions between songs.           | Complete                                                                                                                 |
-      | SRS-04 | Motion-Controlled Filtering: The system shall read IMU data through I2C at least 10 times per second to<br />switch between normal, low-pass, and high-pass audio filtering modes.                    | Updated to use the IMU read through I2C at least 10 times per<br />second to switch songs on DFPlayer Module (Complete)) |
-      | SRS-05 | LED Feedback: The system shall update its LED display at least 10 times<br /> per second to indicate playback status, volume levels, and filtering modes.                                             | Updated to using an LCD (SPI communication) to display<br />playback status, song status and volume levels (Complete))   |
-      | SRS-06 | Button Debouncing: The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs                                                                         | Complete                                                                                                                 |
+     The main module starts with initializing the global variables for pins and shared values that both are controlled by inputs and are sent to the DF Player module, and importing required fles.
+
+   3. **SRS verification**
+3. 1. | ID     | Description                                                                                                                                                                                           | Update                                                                                                                                                                                                                                                                                                                                           |
+      | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+      | SRS-01 | Audio Playback: The system shall independently start and stop two preloaded audio<br />tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | Complete                                                                                                                                                                                                                                                                                                                                         |
+      | SRS-02 | Volume Control: The system shall read two rotary potentiometers through the ADC at least 20 times per<br /> second to control the volume of each track independently.                                 | Complete                                                                                                                                                                                                                                                                                                                                         |
+      | SRS-03 | Crossfading: The system shall read the linear potentiometer at least 20 times per second to<br />adjust the relative volumes of the two tracks, enabling smooth transitions between songs.           | Complete                                                                                                                                                                                                                                                                                                                                         |
+      | SRS-04 | Motion-Controlled Filtering: The system shall read IMU data through I2C at least 10 times per second to<br />switch between normal, low-pass, and high-pass audio filtering modes.                    | Updated to use the IMU read through I2C at least 10 times per<br />second to switch songs on DFPlayer Module (Complete)). Due to presence of filters<br />for noise for both DFPlayer modules, and the different song frequencies,<br />we decided to implement sogn selection as a feature instead with 5 songs loaded onto <br />eahc module. |
+      | SRS-05 | LED Feedback: The system shall update its LED display at least 10 times<br /> per second to indicate playback status, volume levels, and filtering modes.                                             | Updated to using an LCD (SPI communication) to display<br />playback status, song status and volume levels (Complete)). This was decided <br />due to the ability to display text on an LCD, considering that we felt<br />text would provide more usful feedback about track status and choice                                                 |
+      | SRS-06 | Button Debouncing: The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs                                                                         | Complete                                                                                                                                                                                                                                                                                                                                         |
 
       Data Collection
 
@@ -274,22 +274,31 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
       4. USART Print out IMU reading times,
       5. Visual Output
       6. Software Printing
-5. Have you achieved most or all of your Hardware Requirements Specification (HRS)?
+4. **HRS**
 
-   1. Show how you collected data and the outcomes.
-   2. | ID     | Description                                                                                                                                                                       | Update                                                                                                           |
-      | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-      | HRS-01 | ATMega328PB microcontroller shall operate at 16MHz powered on a 5V regulated power rail<br />with a 3.3V LDO converter supplying low-voltage rails                                | complete                                                                                                         |
-      | HRS-02 | Summing amplifier at unity gain shall combine analog audio outputs from two<br />DFRobot DFR0299 MP3 modules into a single audio path without clipping                            | Complete                                                                                                         |
-      | HRS-03 | Active 2nd order low pass and high pass filter stages with cutoff frequency 1kHz and attenuation roll-off rate -12dB/octave                                                       | Discarded as changed feature from frequency filtering to song selection due to passive RC used to control noise |
-      | HRS-04 | IMU shall communicate with ATMega328PB via I2C at a minimum clock rate of 100KHz                                                                                                  | Complete                                                                                                         |
-      | HRS-05 | Sliding potentiometer powered across 3.3V reference line and rotary potentiometer on 5V rail shall connect microcontroller to ADC channel to control crossfading and channel gain | Complete                                                                                                         |
-      | HRS-06 | Final filtered output shall drive a speaker through and amplifier circuit delivering minimum power output of 1.0W RMS                                                             | Complete                                                                                                         |
-      | HRS-07 | Custom 3D printed ABS plastic enclosure of minimum 2mm wall thickness shall house all system components                                                                           | In progress                                                                                                      |
-6. Show off the remaining elements that will make your project whole: mechanical casework, supporting graphical user interface (GUI), web portal, etc.
-7. What is the riskiest part remaining of your project?
-8. How do you plan to de-risk this?
-9. What questions or help do you need from the teaching team?
+   1. | ID     | Description                                                                                                                                                                       | Update                                                                                                                                                      |
+      | ------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+      | HRS-01 | ATMega328PB microcontroller shall operate at 16MHz powered on a 5V regulated power rail<br />with a 3.3V LDO converter supplying low-voltage rails                                | Complete                                                                                                                                                    |
+      | HRS-02 | Summing amplifier at unity gain shall combine analog audio outputs from two<br />DFRobot DFR0299 MP3 modules into a single audio path without clipping                            | Complete - Changed to 1.8 gain as unity gain volume was too low                                                                                             |
+      | HRS-03 | Active 2nd order low pass and high pass filter stages with cutoff frequency 1kHz and attenuation roll-off rate -12dB/octave                                                       | Discarded as changed feature from frequency filtering to song selection due to passive RC used to control noise                                            |
+      | HRS-04 | IMU shall communicate with ATMega328PB via I2C at a minimum clock rate of 100KHz                                                                                                  | Complete                                                                                                                                                    |
+      | HRS-05 | Sliding potentiometer powered across 3.3V reference line and rotary potentiometer on 5V rail shall connect microcontroller to ADC channel to control crossfading and channel gain | Complete                                                                                                                                                    |
+      | HRS-06 | Final filtered output shall drive a speaker through and amplifier circuit delivering minimum power output of 1.0W RMS                                                             | Mostly complete (Auditory verification used for loudness, power verification remaining)                                                                    |
+      | HRS-07 | Custom 3D printed ABS plastic enclosure of minimum 2mm wall thickness shall house all system components                                                                           | In progress: Since we don't plan to print anything with a specific geometry we<br />are considering using laser cutting instead for the sake of efficiency. |
+
+   1- sprint 2 verif
+
+   2- nww pic
+
+   3= none
+
+   4- pic
+
+   5- sprint 1?
+
+   hrs 6?
+   **Remaining elements and Risks**
+   The biggest remaining element is the enclosure for the the MiniMix board. At the moment, all our intended software and hardware requirements have been met for functionality. Our plan for the final enclosure focuses on hiding the unnecessary hardware and just providing the user access to start/stop buttons, each rotary potentiometer, the crossfader, the IMU and LCD screen, with the speaker also visible. Our main concern is ensuring the wires don't become unplugged within the box, while balancing any necessary adaptability we need before the demo.
 
 ## Final Report
 
