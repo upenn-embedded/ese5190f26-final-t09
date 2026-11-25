@@ -251,33 +251,41 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
    - I2C/IMU
      I2C is used to communicated with the IMU at 100kHz rate to read in acceleration information about the I2C positions.
    - Main
-     The main module controls output to each DFPlayer module through the 10 byte packet sent to each module. Main also receives the analog input from each volume control (rotary potentiometer) and the crossfader to determine individual and relative volumes. Main also reads in the IMU to choose the track and calls to the LCD to set the display.
+     Overall control of the workflow.
 
-     The main module starts with initializing the global variables for pins and shared values that both are controlled by inputs and are sent to the DF Player module, and importing required fles. The push buttons are initialised to PD2 and PD3 with the internal pull up resistor enabled. An interrupt is used to detect the button presses using timer2 (as timer0 is used for the LCD backlight). The ADC readings for the rotary potentiometers and the crossfader feeds into an update_volume() function which converts the relative voltage to a level between 0-30 for each player relative to the crossfader position.
+     Firmware workflow:
+     The main file controls output to each DFPlayer module through the 10 byte packet sent to each module. Main also receives the analog input from each volume control (rotary potentiometer) and the crossfader to determine individual and relative volumes. Main also reads in the IMU to choose the track and calls to the LCD to set the display.
+
+     The main file starts with initializing the global variables for pins and shared values that both are controlled by inputs and are sent to the DF Player module, and importing required fles. The push buttons are initialised to PD2 and PD3 with the internal pull up resistor enabled. An interrupt is used to detect the button presses using timer2 (as timer0 is used for the LCD backlight). The ADC readings for the rotary potentiometers and the crossfader feeds into an update_volume() function which converts the relative voltage to a level between 0-30 for each player relative to the crossfader position.
 
      Both players use a software UART to communicate with the ATMega, where the ATmega only needs to transmit information to each, where interrupts are disabled during data transmission. A command function implements the 10-byte packet expected by the DFPlayer module based on the intended command (eg: choosing 0x06 for volume, 0x16 for stop etc). For the IMU, the x and y axis control each player independently to move between tracks, where we only consider the dominant axis to choose which module to update, and the function waits to return back to flat to take another reading in.
 
      The actual main function calls the initializing functions, creates the 2 DFplayer structures and starts each up, and enters a forever while loop which checks for inputs and updates the structures accordingly to alter the output from each module to the speaker, displaying the volume, playback and track on the LCD.
 
    3. **SRS verification**
-3. 1. | ID     | Description                                                                                                                                                                                           | Update                                                                                                                                                                                                                                                                                                                                           |
-      | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-      | SRS-01 | Audio Playback: The system shall independently start and stop two preloaded audio<br />tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | Complete                                                                                                                                                                                                                                                                                                                                         |
-      | SRS-02 | Volume Control: The system shall read two rotary potentiometers through the ADC at least 20 times per<br /> second to control the volume of each track independently.                                 | Complete                                                                                                                                                                                                                                                                                                                                         |
-      | SRS-03 | Crossfading: The system shall read the linear potentiometer at least 20 times per second to<br />adjust the relative volumes of the two tracks, enabling smooth transitions between songs.           | Complete                                                                                                                                                                                                                                                                                                                                         |
-      | SRS-04 | Motion-Controlled Filtering: The system shall read IMU data through I2C at least 10 times per second to<br />switch between normal, low-pass, and high-pass audio filtering modes.                    | Updated to use the IMU read through I2C at least 10 times per<br />second to switch songs on DFPlayer Module (Complete)). Due to presence of filters<br />for noise for both DFPlayer modules, and the different song frequencies,<br />we decided to implement sogn selection as a feature instead with 5 songs loaded onto <br />eahc module. |
-      | SRS-05 | LED Feedback: The system shall update its LED display at least 10 times<br /> per second to indicate playback status, volume levels, and filtering modes.                                             | Updated to using an LCD (SPI communication) to display<br />playback status, song status and volume levels (Complete)). This was decided <br />due to the ability to display text on an LCD, considering that we felt<br />text would provide more usful feedback about track status and choice                                                 |
-      | SRS-06 | Button Debouncing: The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs                                                                         | Complete                                                                                                                                                                                                                                                                                                                                         |
+3. | ID     | Description                                                                                                                                                                                           | Update                                                                                                                                                                                                                                                                                                                                           |
+   | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+   | SRS-01 | Audio Playback: The system shall independently start and stop two preloaded audio<br />tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | Complete                                                                                                                                                                                                                                                                                                                                         |
+   | SRS-02 | Volume Control: The system shall read two rotary potentiometers through the ADC at least 20 times per<br /> second to control the volume of each track independently.                                 | Complete                                                                                                                                                                                                                                                                                                                                         |
+   | SRS-03 | Crossfading: The system shall read the linear potentiometer at least 20 times per second to<br />adjust the relative volumes of the two tracks, enabling smooth transitions between songs.           | Complete                                                                                                                                                                                                                                                                                                                                         |
+   | SRS-04 | Motion-Controlled Filtering: The system shall read IMU data through I2C at least 10 times per second to<br />switch between normal, low-pass, and high-pass audio filtering modes.                    | Updated to use the IMU read through I2C at least 10 times per<br />second to switch songs on DFPlayer Module (Complete)). Due to presence of filters<br />for noise for both DFPlayer modules, and the different song frequencies,<br />we decided to implement sogn selection as a feature instead with 5 songs loaded onto <br />eahc module. |
+   | SRS-05 | LED Feedback: The system shall update its LED display at least 10 times<br /> per second to indicate playback status, volume levels, and filtering modes.                                             | Updated to using an LCD (SPI communication) to display<br />playback status, song status and volume levels (Complete)). This was decided <br />due to the ability to display text on an LCD, considering that we felt<br />text would provide more usful feedback about track status and choice                                                 |
+   | SRS-06 | Button Debouncing: The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs                                                                         | Complete                                                                                                                                                                                                                                                                                                                                         |
 
-      Data Collection
+   *Data Collection and verification:*
+   SRS-01: Button Readout controlling start/stop for B
 
+   ![1795649220032](image/README/1795649220032.png)
 
-      1. Timing between voltage change of Button and DF Player
-      2. (Sprint 1) printout
-      3. (Sprint 1) printout
-      4. USART Print out IMU reading times,
-      5. Visual Output
-      6. Software Printing
+   SRS-02, SRS-03: The timing interval between potentiometer readings was collected for 25 readings and printed on the USART. The reach 20Hz the timing between the readings should be <=50ms.
+
+   ![1795649147771](image/README/1795649147771.png)
+
+   SRS-05: Visual Output on LCD
+
+   [https://drive.google.com/file/d/1TA46Jdq0jjPkY8patkDRquIZ4qZ-6E6I/view?usp=sharing](https://drive.google.com/file/d/1TA46Jdq0jjPkY8patkDRquIZ4qZ-6E6I/view?usp=sharing)
+
+   SRS-06: Debounce MS Implemented in software bye checking if the timing between presses is >=30 ms (lines 96 and 105 in main.c)
 4. **HRS**
 
    1. | ID     | Description                                                                                                                                                                       | Update                                                                                                                                                      |
@@ -290,18 +298,25 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
       | HRS-06 | Final filtered output shall drive a speaker through and amplifier circuit delivering minimum power output of 1.0W RMS                                                             | Mostly complete (Auditory verification used for loudness, power verification remaining)                                                                    |
       | HRS-07 | Custom 3D printed ABS plastic enclosure of minimum 2mm wall thickness shall house all system components                                                                           | In progress: Since we don't plan to print anything with a specific geometry we<br />are considering using laser cutting instead for the sake of efficiency. |
 
-   1- sprint 2 verif
+   HRS-01: Multimeter to measure voltage
 
-   2- nww pic
+   ![1795649779803](image/README/1795649779803.jpg)
 
-   3= none
+   ![1795649790892](image/README/1795649790892.jpg)
 
-   4- pic
+   HRS 2: Audio output verified (sound of both mixed together) and oscilloscope reading of signals (channel 2 is the output of the summing amplifier, and channel 1 and 3 are the inputs from Player A and B)
+   ![1795649930053](image/README/1795649930053.png)
 
-   5- sprint 1?
+   HRS-04:Oscilloscope Frequency Readout for the clock = 100.1 kHz, meeting the requirement.
 
-   hrs 6?
+   ![1795649693095](image/README/1795649693095.png)
+
+   HRS 5: Multimeter reading of references
+
+   ![1795649818757](image/README/1795649818757.png)![1795649825940](image/README/1795649825940.png)
+
    **Remaining elements and Risks**
+
    The biggest remaining element is the enclosure for the the MiniMix board. At the moment, all our intended software and hardware requirements have been met for functionality. Our plan for the final enclosure focuses on hiding the unnecessary hardware and just providing the user access to start/stop buttons, each rotary potentiometer, the crossfader, the IMU and LCD screen, with the speaker also visible. Our main concern is ensuring the wires don't become unplugged within the box, while balancing any necessary adaptability we need before the demo.
 
 ## Final Report
