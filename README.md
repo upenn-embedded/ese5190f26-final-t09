@@ -4,10 +4,10 @@
 
 **Team Name: MiniMix**
 
-| Team Member Name | Email Address                                                                  |
-| ---------------- | ------------------------------------------------------------------------------ |
-| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                       |
-| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                       |
+| Team Member Name | Email Address                                                                    |
+| ---------------- | -------------------------------------------------------------------------------- |
+| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                         |
+| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                         |
 | Alekha Malhotra  | [**[alekham@engineering.upenn.edu](mailto:alekham@engineering.upenn.edu)**] |
 
 **GitHub Repository URL: **[github.com/upenn-embedded/ese5190f26-final-t09](https://github.com/upenn-embedded/ese5190f26-final-t09.git)****
@@ -190,7 +190,7 @@ At the moment, we have focused on introducing controls for the songs from the DF
 
 ### Last week's progress
 
-This week we completed SRS-01, HRS-02, HRS-03, HRS-04, and HRS-06, and finalized HRS-01, SRS-02 and SRS-06 by integrating Sprint 1 controls with real audio hardware (detailed below). Push buttons and rotary potentiometers now control two DFPlayer Mini (DFR0299) MP3 modules loaded with FAT32 microSD cards (0001.mp3, 0002.mp3 in /mp3) via dual hardware UART on the ATmega328PB (USART0 for Deck A, USART1 for Deck B). Both audio signals pass through a TLV2462CP inverting summing amplifier 18k $\Omega$ feedback resistor for 1.8x gain to boost volume, two 10k $\Omega$ input resistors, two 10 $\mu$F DC-blocking coupling capacitors, and two $1 \mu$F filtering capacitors, followed by active 2nd-order low/high-pass filters (1 kHz cutoff, -12 dB/octave roll-off) and a 5V speaker amplifier module driving a temporary 4 $\Omega$, 3 W Detkin test speaker (reserving our AS07108PO-WR-R speaker, DigiKey 668-1125-ND, for the final build). We also verified 100 kHz I2C communication with the 3.3V LSM6DS0 IMU (0x6B).
+This week we completed SRS-01, HRS-02, HRS-03, HRS-04, and HRS-06, and finalized HRS-01, SRS-02 and SRS-06 by integrating Sprint 1 controls with real audio hardware (detailed below). Push buttons and rotary potentiometers now control two DFPlayer Mini (DFR0299) MP3 modules loaded with FAT32 microSD cards (0001.mp3, 0002.mp3 in /mp3) via dual hardware UART on the ATmega328PB (USART0 for Deck A, USART1 for Deck B). Both audio signals pass through a TLV2462CP single-supply summing amplifier biased at a 2.5 V buffered virtual ground, using two 10k $\Omega$ input resistors and a 10 $\mu$F bypass capacitor, with two $1 \mu$F DC blocking capacitors, a 18k $\Omega$ feedback resistor (for 1.8x gain to boost volume)and a 10 $\mu$F output AC coupling capacitor, followed by active 2nd-order low/high-pass filters (1kHz cutoff, -12dB/octave roll-off) and a 5V speaker amplifier module driving a temporary 4 $\Omega$, 3 W Detkin test speaker (reserving our AS07108PO-WR-R speaker, DigiKey 668-1125-ND, for the final build). We also verified 100 kHz I2C communication with the 3.3V LSM6DS0 IMU (0x6B).
 
 Video showing the audio chain working:
 [https://drive.google.com/file/d/1p3w2G4brcnSmfvNz1_kMi0C0zU6KmUAq/view?usp=sharing](https://drive.google.com/file/d/1p3w2G4brcnSmfvNz1_kMi0C0zU6KmUAq/view?usp=sharing)
@@ -204,6 +204,9 @@ Power Rail Verification
 
 3.3V
 ![3.3V](image/README/3.3V.jpeg)
+
+Summing Amplifier pinout
+![3.3V](image/README/summing_amp.jpeg)
 
 ### Current state of project
 
