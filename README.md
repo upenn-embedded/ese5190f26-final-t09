@@ -4,10 +4,10 @@
 
 **Team Name: MiniMix**
 
-| Team Member Name | Email Address                                                                    |
-| ---------------- | -------------------------------------------------------------------------------- |
-| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                         |
-| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                         |
+| Team Member Name | Email Address                                                                  |
+| ---------------- | ------------------------------------------------------------------------------ |
+| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                       |
+| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                       |
 | Alekha Malhotra  | [**[alekham@engineering.upenn.edu](mailto:alekham@engineering.upenn.edu)**] |
 
 **GitHub Repository URL: **[github.com/upenn-embedded/ese5190f26-final-t09](https://github.com/upenn-embedded/ese5190f26-final-t09.git)****
@@ -237,6 +237,50 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
   Display playback status, volume levels, and track state on the LED matrix at >= 10 Hz for the MVP demo
 
 ## MVP Demo
+
+1. Show a system block diagram & explain the hardware implementation.
+
+![1795615837564](image/README/1795615837564.png)
+
+2. Explain your firmware implementation, including application logic and critical drivers you've written
+   Implementations:
+
+   - LCD Display and Driver
+     To communicate with the LCD over SPI, ST7735 is used, to decide what to display display.c is used and LCD_GFX.c decides how to draw on the LCD.
+   - UART
+     uart.c communicated establishes the UART connection, where USART0 is used to communicate with the serial terminal, USART1 communicates with one DFPlayer and a software UART communicates with the second DFPlayer.
+   - IMU
+     - I2C
+   - Main
+3. Demo your device.
+4. Have you achieved most or all of your Software Requirements Specification (SRS)?
+
+   1. Show how you collected data and the outcomes.
+   2. | ID     | Description                                                                                                                                                                                           | Update                                                                                                                   |
+      | ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
+      | SRS-01 | Audio Playback: The system shall independently start and stop two preloaded audio<br />tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | Complete                                                                                                                 |
+      | SRS-02 | Volume Control: The system shall read two rotary potentiometers through the ADC at least 20 times per<br /> second to control the volume of each track independently.                                 | Complete                                                                                                                 |
+      | SRS-03 | Crossfading: The system shall read the linear potentiometer at least 20 times per second to<br />adjust the relative volumes of the two tracks, enabling smooth transitions between songs.           | Complete                                                                                                                 |
+      | SRS-04 | Motion-Controlled Filtering: The system shall read IMU data through I2C at least 10 times per second to<br />switch between normal, low-pass, and high-pass audio filtering modes.                    | Updated to use the IMU read through I2C at least 10 times per<br />second to switch songs on DFPlayer Module (Complete)) |
+      | SRS-05 | LED Feedback: The system shall update its LED display at least 10 times<br /> per second to indicate playback status, volume levels, and filtering modes.                                             | Updated to using an LCD (SPI communication) to display<br />playback status and volume levels (Complete))                |
+      | SRS-06 | Button Debouncing: The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs                                                                         | Complete                                                                                                                 |
+
+      Data Collection
+
+
+      1. Timing between voltage change of Button and DF Player
+      2. (Sprint 1) printout
+      3. (Sprint 1) printout
+      4. USART Print out IMU reading times,
+      5. Visual Output
+      6. Software Printing
+5. Have you achieved most or all of your Hardware Requirements Specification (HRS)?
+
+   1. Show how you collected data and the outcomes.
+6. Show off the remaining elements that will make your project whole: mechanical casework, supporting graphical user interface (GUI), web portal, etc.
+7. What is the riskiest part remaining of your project?
+8. How do you plan to de-risk this?
+9. What questions or help do you need from the teaching team?
 
 ## Final Report
 
