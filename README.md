@@ -247,13 +247,17 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
    - LCD Display and Driver
      To communicate with the LCD over SPI, ST7735 is used, to decide what to display display.c is used and LCD_GFX.c decides how to draw on the LCD.
    - UART
-     uart.c communicated establishes the UART connection, where USART0 is used to communicate with the serial terminal, and software UART communicates with both DFPlayer modules
+     uart.c communicated establishes the UART connection, where USART0 is used to communicate with the serial terminal.
    - I2C/IMU
      I2C is used to communicated with the IMU at 100kHz rate to read in acceleration information about the I2C positions.
    - Main
      The main module controls output to each DFPlayer module through the 10 byte packet sent to each module. Main also receives the analog input from each volume control (rotary potentiometer) and the crossfader to determine individual and relative volumes. Main also reads in the IMU to choose the track and calls to the LCD to set the display.
 
-     The main module starts with initializing the global variables for pins and shared values that both are controlled by inputs and are sent to the DF Player module, and importing required fles.
+     The main module starts with initializing the global variables for pins and shared values that both are controlled by inputs and are sent to the DF Player module, and importing required fles. The push buttons are initialised to PD2 and PD3 with the internal pull up resistor enabled. An interrupt is used to detect the button presses using timer2 (as timer0 is used for the LCD backlight). The ADC readings for the rotary potentiometers and the crossfader feeds into an update_volume() function which converts the relative voltage to a level between 0-30 for each player relative to the crossfader position.
+
+     Both players use a software UART to communicate with the ATMega, where the ATmega only needs to transmit information to each, where interrupts are disabled during data transmission. A command function implements the 10-byte packet expected by the DFPlayer module based on the intended command (eg: choosing 0x06 for volume, 0x16 for stop etc). For the IMU, the x and y axis control each player independently to move between tracks, where we only consider the dominant axis to choose which module to update, and the function waits to return back to flat to take another reading in.
+
+     The actual main function calls the initializing functions, creates the 2 DFplayer structures and starts each up, and enters a forever while loop which checks for inputs and updates the structures accordingly to alter the output from each module to the speaker, displaying the volume, playback and track on the LCD.
 
    3. **SRS verification**
 3. 1. | ID     | Description                                                                                                                                                                                           | Update                                                                                                                                                                                                                                                                                                                                           |
