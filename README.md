@@ -238,6 +238,8 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
 
 ## MVP Demo
 
+*Demoed to Chris during Lab on. Wednesday*
+
 1. **Block Diagram**
 
 ![1795645004957](image/README/1795645004957.png)The ATmega provides the 5V and 3.3V reference voltages needed for the inputs and outputs. The singular crossfader and the two rotary potentiometers are connected to ADC pins on the ATmega, and SPI and I2C connections are set up for the LCD and IMU respectively with the ATmega. Using a software UART on Pins PD4 and PD7, the ATMega communicates with both DFPlayer Modules, the the output of each modules is driven through a low pass RC filter to eliminate noise. Both outputs are used in a summing amplifier (TLV2462CP op-amp), from which the output is sent to a speaker amplifier connected to a 4ohm,3W speaker. 
@@ -315,7 +317,12 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
 
    ![1795649818757](image/README/1795649818757.png)![1795649825940](image/README/1795649825940.png)
 
+   **Elements to Make Project whole**
+   To make the project whole we need to work on a casing system for our inputs. We have chosen inputs specificically that mimic knobs and sliders on the DJ board so the encasing will help to clean it up and make the board more user friendly. There is no need for a web user interface since to simulate a DJ board we want the inputs to be physical and tangible.
+
    **Remaining elements and Risks**
+
+   ---
 
    The biggest remaining element is the enclosure for the the MiniMix board. At the moment, all our intended software and hardware requirements have been met for functionality. Our plan for the final enclosure focuses on hiding the unnecessary hardware and just providing the user access to start/stop buttons, each rotary potentiometer, the crossfader, the IMU and LCD screen, with the speaker also visible. Our main concern is ensuring the wires don't become unplugged within the box, while balancing any necessary adaptability we need before the demo.
 
