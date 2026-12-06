@@ -24,17 +24,25 @@ title: MiniMix
 
 ## Final Project Images
 
-|                                      |                                      |                                      |
-| ------------------------------------ | ------------------------------------ | ------------------------------------ |
-| ![final 1](final_photos/final_1.png) | ![final 2](final_photos/final_2.png) | ![final 3](final_photos/final_3.png) |
+<div class="gallery">
+  <img src="final_photos/final_1.png" alt="final 1">
+  <img src="final_photos/final_2.png" alt="final 2">
+  <img src="final_photos/final_3.png" alt="final 3">
+</div>
 
 ## Progress Photos
 
-|                                                        |                                                         |                                                        |
-| ------------------------------------------------------ | ------------------------------------------------------- | ------------------------------------------------------ |
-| ![progress 1](progress_photos/progress_1.png)          | ![progress 2](progress_photos/progress_2.png)           | ![progress 3](progress_photos/progress_3.png)          |
-| ![progress 4](progress_photos/progress_4.png)          | ![progress 5](progress_photos/progress_5.png)           | ![progress 6](progress_photos/progress_6.png)          |
-| ![Concept sketch, top](image/README/1792976655284.png) | ![Concept sketch, side](image/README/1792976681390.png) | ![Final block diagram](image/README/1795645004957.png) |
+<div class="gallery">
+  <img src="progress_photos/progress_1.png" alt="progress 1">
+  <img src="progress_photos/progress_2.png" alt="progress 2">
+  <img src="progress_photos/progress_3.png" alt="progress 3">
+  <img src="progress_photos/progress_4.png" alt="progress 4">
+  <img src="progress_photos/progress_5.png" alt="progress 5">
+  <img src="progress_photos/progress_6.png" alt="progress 6">
+  <img class="fit" src="image/README/1792976655284.png" alt="Concept sketch, top">
+  <img class="fit" src="image/README/summing_amp.jpeg" alt="Summing amplifier circuit">
+  <img class="fit" src="image/README/1795645004957.png" alt="Final block diagram">
+</div>
 
 ## Results
 
@@ -62,7 +70,7 @@ The two DFPlayer outputs are each passed through a low-pass RC filter, then mixe
 
 **Changes:** SRS 04 originally used the IMU to switch between normal, low-pass, and high-pass filtering. Each DFPlayer output already needed an RC filter for noise, and songs vary a lot in frequency content, so we changed the IMU to select songs instead. SRS 05 originally used an LED display. We switched to an LCD so we could show readable text about each track.
 
-![SRS 02/03 ADC sampling intervals](image/README/1795649147771.png)
+<img class="single" src="image/README/1795649147771.png" alt="SRS 02/03 ADC sampling intervals">
 
 ### HRS
 
@@ -80,13 +88,12 @@ The two DFPlayer outputs are each passed through a low-pass RC filter, then mixe
 
 **HRS 07 —** A custom enclosure shall house all system components.  We used a laser-cut enclosure instead of a 3D-printed one for speed.
 
-| HRS 01: 5 V rail                           | HRS 01: 3.3 V rail                           |
-| ------------------------------------------ | -------------------------------------------- |
-| ![5V rail](image/README/1795649779803.jpg) | ![3.3V rail](image/README/1795649790892.jpg) |
-
-| HRS 02: Summing amplifier                      | HRS 04: I2C clock                            |
-| ---------------------------------------------- | -------------------------------------------- |
-| ![Summing amp](image/README/1795649930053.png) | ![I2C clock](image/README/1795649693095.png) |
+<div class="gallery two">
+  <figure><img src="image/README/1795649779803.jpg" alt="5V rail"><figcaption>HRS 01: 5 V rail</figcaption></figure>
+  <figure><img src="image/README/1795649790892.jpg" alt="3.3V rail"><figcaption>HRS 01: 3.3 V rail</figcaption></figure>
+  <figure><img src="image/README/1795649930053.png" alt="Summing amp scope capture"><figcaption>HRS 02: Summing amplifier</figcaption></figure>
+  <figure><img src="image/README/1795649693095.png" alt="I2C clock"><figcaption>HRS 04: I2C clock</figcaption></figure>
+</div>
 
 ## Conclusion
 
