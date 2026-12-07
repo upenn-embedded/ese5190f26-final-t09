@@ -328,12 +328,17 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
 
 ## Final Report
 
-Don't forget to make the GitHub pages public website!
-If you’ve never made a GitHub pages website before, you can follow this webpage (though, substitute your final project repository for the GitHub username one in the quickstart guide):  [https://docs.github.com/en/pages/quickstart](https://docs.github.com/en/pages/quickstart)
-
 ### 1. Video
 
+![MiniMix Final Demo Video](https://img.youtube.com/vi/0vrucU2CdEU/0.jpg)
+
 ### 2. Images
+
+**Final Demo Box:**
+![MiniMix Box](final_photos/finaldemo_box.jpeg)
+
+**Final Demo Circuit:**
+![MiniMix Final Circuit](final_photos/finaldemo_circuit.jpeg)
 
 ### 3. Results
 
@@ -395,17 +400,6 @@ HRS-04
 HRS-05
 
 ![1796617859519](image/README/1796617859519.png)![1796617865266](image/README/1796617865266.png)
-
-#### 3.3 Final Results
-
-**Final Demo Video:**
-[![MiniMix Final Demo Video](https://img.youtube.com/vi/0vrucU2CdEU/0.jpg)]
-
-**Final Demo Box:**
-![MiniMix Box](final_photos/finaldemo_box.jpeg)
-
-**Final Demo Circuit:**
-![MiniMix Final Circuit](final_photos/finaldemo_circuit.jpeg)
 
 ### 4. Conclusion
 
