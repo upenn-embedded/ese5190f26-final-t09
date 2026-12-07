@@ -360,21 +360,41 @@ SRS-2, SRS-03 [Readout of intervals between ADC readings for sliding and rotary 
 
 ![1796617305167](image/README/1796617305167.png)
 
-SRS-04 [Interval betweenn IMU readings]
+SRS-04 [Interval between IMU readings]
 
 ![1796617333262](image/README/1796617333262.png)
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
-| ID     | Description                                                                                                                                | Validation Outcome |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
-| HRS-01 | The ATmega328PB shall operate at 16 MHz on a 5 V regulated rail, with a 3.3 V LDO supplying the low-voltage rails.                         |                    |
-| HRS-02 | A summing amplifier shall combine the analog audio outputs of both DFPlayer modules into a single audio path without clipping.             |                    |
-| HRS-03 | Active 2nd-order low-pass and high-pass filters with a 1 kHz cutoff and -12 dB/octave roll-off.                                            |                    |
-| HRS-04 | The IMU shall communicate with the ATmega328PB over I2C at a minimum clock rate of 100 kHz.                                                |                    |
-| HRS-05 | The sliding potentiometer shall be powered from the 3.3 V line and the rotary potentiometers from the 5 V rail, connected to ADC channels. |                    |
-| HRS-06 | The filtered output shall drive a speaker through an amplifier with at least 1.0 W RMS output.                                             |                    |
-| HRS-07 | A custom enclosure shall house all system components.                                                                                      |                    |
+| ID     | Description                                                                                                                                | Validation Outcome                                                                                                                                                                                                          |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| HRS-01 | The ATmega328PB shall operate at 16 MHz on a 5 V regulated rail, with a 3.3 V LDO supplying the low-voltage rails.                         | **Met**: Both rails were verified with a multimeter [Image Verification Below]                                                                                                                                        |
+| HRS-02 | A summing amplifier shall combine the analog audio outputs of both DFPlayer modules into a single audio path without clipping.             | **Met**: The oscilloscope shows both inputs and the mixed output. Gain was raised from unity to 1.8x because unity gain was too quiet. Summing amplifier also verified by audio output [Image verification required] |
+| HRS-03 | Active 2nd-order low-pass and high-pass filters with a 1 kHz cutoff and -12 dB/octave roll-off.                                            | **Dropped: Dropped when the IMU feature changed from filtering to song selection.**                                                                                                                                  |
+| HRS-04 | The IMU shall communicate with the ATmega328PB over I2C at a minimum clock rate of 100 kHz.                                                | **Met**: The SCL clock measured 100.1 kHz on the oscilloscope.[Image verification below]                                                                                                                             |
+| HRS-05 | The sliding potentiometer shall be powered from the 3.3 V line and the rotary potentiometers from the 5 V rail, connected to ADC channels. | **Met**: The references were verified with a multimeter. [Image verification below]                                                                                                                                  |
+| HRS-06 | The filtered output shall drive a speaker through an amplifier with at least 1.0 W RMS output.                                             | **Met**: Verified through audio output                                                                                                                                                                                |
+| HRS-07 | A custom enclosure shall house all system components.                                                                                      | **Met**: We used a laser-cut enclosure instead of a 3D-printed one for speed.[Enclosure Image in final Demo]                                                                                                          |
+
+Image verification:
+
+HRS-01
+
+![1796617766330](image/README/1796617766330.jpg)
+
+![1796617774675](image/README/1796617774675.jpg)
+
+HRS-02
+
+![1796617791173](image/README/1796617791173.png)
+
+HRS-04
+
+![1796617828488](image/README/1796617828488.png)
+
+HRS-05
+
+![1796617859519](image/README/1796617859519.png)![1796617865266](image/README/1796617865266.png)
 
 ### 4. Conclusion
 
