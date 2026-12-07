@@ -4,15 +4,15 @@
 
 **Team Name: MiniMix**
 
-| Team Member Name | Email Address                                                                  |
-| ---------------- | ------------------------------------------------------------------------------ |
-| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                       |
-| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                       |
+| Team Member Name | Email Address                                                                    |
+| ---------------- | -------------------------------------------------------------------------------- |
+| Aditri Schar     | [**aditri@engineering.upenn.edu**]                                         |
+| Charlotte Lew    | [**clew27@engineering.upenn.edu**]                                         |
 | Alekha Malhotra  | [**[alekham@engineering.upenn.edu](mailto:alekham@engineering.upenn.edu)**] |
 
 **GitHub Repository URL: **[github.com/upenn-embedded/ese5190f26-final-t09](https://github.com/upenn-embedded/ese5190f26-final-t09.git)****
 
-**GitHub Pages Website URL:** [for final submission]*
+**GitHub Pages Website URL:** [musical-train-9eyjyzg.pages.github.io](https://musical-train-9eyjyzg.pages.github.io/)
 
 ## Final Project Proposal
 
@@ -396,6 +396,32 @@ HRS-05
 
 ![1796617859519](image/README/1796617859519.png)![1796617865266](image/README/1796617865266.png)
 
+#### 3.3 Final Results
+
+**Final Demo Video:**
+[![MiniMix Final Demo Video](https://img.youtube.com/vi/0vrucU2CdEU/0.jpg)]
+
+**Final Demo Box:**
+![MiniMix Box](final_photos/finaldemo_box.jpeg)
+
+**Final Demo Circuit:**
+![MiniMix Final Circuit](final_photos/finaldemo_circuit.jpeg)
+
 ### 4. Conclusion
 
+
+
+We successfully designed, built, and validated MiniMix, a self-contained two-deck hardware DJ console powered by an ATmega328PB microcontroller. Combining tactile rotary potentiometers, a linear crossfader, and debounced pushbuttons with I2C IMU tilt gestures for track selection and an SPI LCD interface delivers a responsive mixing experience without external software. On the hardware side, passive RC low-pass filtering paired with a virtual-ground TLV2462CP summing amplifier (1.8x gain) and a speaker power amplifier blends both DFPlayer Mini audio streams cleanly without clipping.
+
+Through structured sprint planning, GitHub version control, and flexible pair-based collaboration, our team met all milestones by the MVP deadline while troubleshooting a finicky IMU, reducing audio noise, and pivoting from frequency filtering to track selection and an LCD display. If we had more time, we would upgrade to higher-quality speakers, migrate the circuit onto a custom PCB inside a cleaner enclosure, and add sound-modulation features such as audio filtering, digital scratching, and beat looping.
+
 ## References
+
+* Microchip Technology Inc.,  *ATmega328PB 8-bit AVR Microcontroller with picoPower Technology Datasheet* , 2018.
+* SparkFun Electronics, *SparkFun 6 Degrees of Freedom Breakout - LSM6DSO (Qwiic) Hookup Guide / Product Documentation* (STMicroelectronics LSM6DSO 6-Axis IMU).
+* Adafruit Industries, *1.8" 128x160 Color TFT LCD Breakout (ST7735R) Product Guide* (Adafruit Product ID: 358).
+* Texas Instruments,  *TLV246x Low-Power Rail-to-Rail Input/Output Operational Amplifiers Datasheet* .
+* DFRobot / DigiKey,  *DFR0299 DFPlayer Mini MP3 Player Module* , DigiKey Electronics: [https://www.digikey.com/en/products/detail/dfrobot/DFR0299/6588463](https://www.digikey.com/en/products/detail/dfrobot/DFR0299/6588463).
+
+
+![Demo Day](final_photos/finaldemo.jpeg)
