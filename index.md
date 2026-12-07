@@ -30,6 +30,28 @@ LCD showing playback status, current track, and volume for each deck (SRS 05).
 
 [Watch on Google Drive](https://drive.google.com/file/d/1TA46Jdq0jjPkY8patkDRquIZ4qZ-6E6I/view?usp=sharing)
 
+### Sprint Review 1
+
+Serial monitor output: each rotary potentiometer changes its deck's volume, the sliding potentiometer changes both, and the pushbuttons toggle play state between pause (0) and play (1).
+
+<iframe width="560" height="315" src="https://drive.google.com/file/d/1R-LRVd2xwCVS156AuxXUSCnNqPwCXxBm/preview" title="Sprint 1: Serial monitor controls" frameborder="0" allow="autoplay" allowfullscreen></iframe>
+
+[Watch on Google Drive](https://drive.google.com/file/d/1R-LRVd2xwCVS156AuxXUSCnNqPwCXxBm/view?usp=sharing)
+
+### Sprint Review 2
+
+The audio chain working.
+
+<iframe width="560" height="315" src="https://drive.google.com/file/d/1p3w2G4brcnSmfvNz1_kMi0C0zU6KmUAq/preview" title="Sprint 2: Audio chain" frameborder="0" allow="autoplay" allowfullscreen></iframe>
+
+[Watch on Google Drive](https://drive.google.com/file/d/1p3w2G4brcnSmfvNz1_kMi0C0zU6KmUAq/view?usp=sharing)
+
+MPLAB verification.
+
+<iframe width="560" height="315" src="https://drive.google.com/file/d/1KKppshyyz4hW-EUymDB7rnj3VKCJOLxQ/preview" title="Sprint 2: MPLAB verification" frameborder="0" allow="autoplay" allowfullscreen></iframe>
+
+[Watch on Google Drive](https://drive.google.com/file/d/1KKppshyyz4hW-EUymDB7rnj3VKCJOLxQ/view?usp=sharing)
+
 ## Final Project Images
 
 <div class="gallery">
