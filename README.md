@@ -404,10 +404,9 @@ HRS-05
 ### 4. Conclusion
 
 
+We designed, built, and tested MiniMix, a standalone two-deck DJ console powered by an ATmega328PB microcontroller. The console combines physical controls, including rotary potentiometers, a crossfader, and pushbuttons, with IMU tilt gestures for track selection and an SPI LCD for displaying information. This allows users to control their music directly through the hardware without needing external software. For the audio circuit, we used passive RC low-pass filters and a TLV2462CP summing amplifier with 1.8x gain to combine audio from both DFPlayer Mini modules. A separate speaker amplifier drives the audio output.
 
-We successfully designed, built, and validated MiniMix, a self-contained two-deck hardware DJ console powered by an ATmega328PB microcontroller. Combining tactile rotary potentiometers, a linear crossfader, and debounced pushbuttons with I2C IMU tilt gestures for track selection and an SPI LCD interface delivers a responsive mixing experience without external software. On the hardware side, passive RC low-pass filtering paired with a virtual-ground TLV2462CP summing amplifier (1.8x gain) and a speaker power amplifier blends both DFPlayer Mini audio streams cleanly without clipping.
-
-Through structured sprint planning, GitHub version control, and flexible pair-based collaboration, our team met all milestones by the MVP deadline while troubleshooting a finicky IMU, reducing audio noise, and pivoting from frequency filtering to track selection and an LCD display. If we had more time, we would upgrade to higher-quality speakers, migrate the circuit onto a custom PCB inside a cleaner enclosure, and add sound-modulation features such as audio filtering, digital scratching, and beat looping.
+During development, we used sprint planning and GitHub to keep track of tasks and manage our code. We also worked in pairs and adjusted responsibilities as needed. Some of our biggest challenges were getting the IMU to work reliably and reducing noise in the audio output. We also changed our original plan, moving away from frequency filtering and focusing instead on track selection and an LCD display. Despite these changes, we completed the main features by our MVP deadline. Given more time, we would use higher-quality speakers, improve the wiring and overall layout, build a cleaner enclosure, and add features like audio filtering, digital scratching, and beat looping.
 
 ## References
 
@@ -416,6 +415,5 @@ Through structured sprint planning, GitHub version control, and flexible pair-ba
 * Adafruit Industries, *1.8" 128x160 Color TFT LCD Breakout (ST7735R) Product Guide* (Adafruit Product ID: 358).
 * Texas Instruments,  *TLV246x Low-Power Rail-to-Rail Input/Output Operational Amplifiers Datasheet* .
 * DFRobot / DigiKey,  *DFR0299 DFPlayer Mini MP3 Player Module* , DigiKey Electronics: [https://www.digikey.com/en/products/detail/dfrobot/DFR0299/6588463](https://www.digikey.com/en/products/detail/dfrobot/DFR0299/6588463).
-
 
 ![Demo Day](final_photos/finaldemo.jpeg)
