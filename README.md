@@ -242,7 +242,7 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
 
 1. **Block Diagram**
 
-![1795645004957](image/README/1795645004957.png)The ATmega provides the 5V and 3.3V reference voltages needed for the inputs and outputs. The singular crossfader and the two rotary potentiometers are connected to ADC pins on the ATmega, and SPI and I2C connections are set up for the LCD and IMU respectively with the ATmega. Using a software UART on Pins PD4 and PD7, the ATMega communicates with both DFPlayer Modules, the the output of each modules is driven through a low pass RC filter to eliminate noise. Both outputs are used in a summing amplifier (TLV2462CP op-amp), from which the output is sent to a speaker amplifier connected to a 4ohm,3W speaker. 
+![1795645004957](image/README/1795645004957.png)The ATmega provides the 5V and 3.3V reference voltages needed for the inputs and outputs. The singular crossfader and the two rotary potentiometers are connected to ADC pins on the ATmega, and SPI and I2C connections are set up for the LCD and IMU respectively with the ATmega. Using a software UART on Pins PD4 and PD7, the ATMega communicates with both DFPlayer Modules, the the output of each modules is driven through a low pass RC filter to eliminate noise. Both outputs are used in a summing amplifier (TLV2462CP op-amp), from which the output is sent to a speaker amplifier connected to a 4ohm,3W speaker.
 
 2. **Firmware**
 
@@ -337,18 +337,44 @@ If you’ve never made a GitHub pages website before, you can follow this webpag
 
 ### 3. Results
 
+MiniMix is a compact two-deck DJ board built on the ATmega328PB. Each deck is a DFPlayer Mini MP3 module loaded with 5 songs. Pushbuttons start and stop each deck, two rotary potentiometers set each deck’s volume, and a sliding potentiometer crossfades between the decks. Tilting the board with the IMU skips between songs: the X axis controls Deck A and the Y axis controls Deck B. An LCD shows the playback status, current track, and volume of each deck.
+
+The two DFPlayer outputs are each passed through a low-pass RC filter, then mixed by a TLV2462CP op-amp summing amplifier (1.8x gain) and driven through a speaker amplifier into a 4 Ω, 3 W speaker. The firmware is bare-metal C: the buttons use interrupts with Timer2 debouncing, the potentiometers are read with the ADC, the DFPlayers are controlled over software UART, the IMU over I2C, and the LCD over SPI.
+
 #### 3.1 Software Requirements Specification (SRS) Results
 
-| ID     | Description                                                                                               | Validation Outcome                                                                          |
-| ------ | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| SRS-01 | The IMU 3-axis acceleration will be measured with 16-bit depth every 100 milliseconds +/-10 milliseconds. | Confirmed, logged output from the MCU is saved to "validation" folder in GitHub repository. |
+| ID     | Description                                                                                                                                                                                       | Validation Outcome                                                                                                                                      |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| SRS-01 | Audio Playback: The system shall independently start and stop two preloaded audio tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | **Met**: Button readouts on the serial terminal confirmed start/stop on each deck.                                                               |
+| SRS-02 | Volume Control: The system shall read two rotary potentiometers through the ADC at least 20 times per second to control the volume of each track independently.                                  | **Met**: 25 readings were logged over USART and every interval was ≤ 50 ms (about 25 Hz) [Image verification below].)                           |
+| SRS-03 | Crossfading: The system shall read the linear potentiometer at least 20 times per second to adjust the relative volumes of the two tracks, enabling smooth transitions between songs.           | **Met**: Measured with SRS-2, also at a frequency of about 25 Hz. [Image verification below])                                                     |
+| SRS-04 | IMU Reading: The system shall read IMU data through I2C at least 10 times per second to switch songs on each DFPlayer module.                                                                     | **Met**: Print statements measuring interval between readings were printed to UART demonstrating a frequency ~20 Hz. [Image verification below]) |
+| SRS-05 | LED Feedback: The system shall update its LCD at least 10 times per second to show playback status, song status, and volume levels.                                                              | **Met**                                                                                                                                           |
+| SRS-06 | Button Debouncing: The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs                                                                     | **Met**: Debounce is done in software by checking that presses are at least 30 ms apart, with no repeated or missed triggers.                    |
+
+**Changes from proposal:** SRS 04 originally used the IMU to switch between normal, low-pass, and high-pass filtering. Each DFPlayer output already needed an RC filter for noise, and songs vary a lot in frequency content, so we changed the IMU to select songs instead. SRS 05 originally used an LED display. We switched to an LCD so we could show readable text about each track.
+
+**Image verification of SRS**:
+
+SRS-2, SRS-03 [Readout of intervals between ADC readings for sliding and rotary potentiometer]
+
+![1796617305167](image/README/1796617305167.png)
+
+SRS-04 [Interval betweenn IMU readings]
+
+![1796617333262](image/README/1796617333262.png)
 
 #### 3.2 Hardware Requirements Specification (HRS) Results
 
-| ID     | Description                                                                                                                        | Validation Outcome                                                                                                      |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| HRS-01 | A distance sensor shall be used for obstacle detection. The sensor shall detect obstacles at a maximum distance of at least 10 cm. | Confirmed, sensed obstacles up to 15cm. Video in "validation" folder, shows tape measure and logged output to terminal. |
-|        |                                                                                                                                    |                                                                                                                         |
+| ID     | Description                                                                                                                                | Validation Outcome |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------ |
+| HRS-01 | The ATmega328PB shall operate at 16 MHz on a 5 V regulated rail, with a 3.3 V LDO supplying the low-voltage rails.                         |                    |
+| HRS-02 | A summing amplifier shall combine the analog audio outputs of both DFPlayer modules into a single audio path without clipping.             |                    |
+| HRS-03 | Active 2nd-order low-pass and high-pass filters with a 1 kHz cutoff and -12 dB/octave roll-off.                                            |                    |
+| HRS-04 | The IMU shall communicate with the ATmega328PB over I2C at a minimum clock rate of 100 kHz.                                                |                    |
+| HRS-05 | The sliding potentiometer shall be powered from the 3.3 V line and the rotary potentiometers from the 5 V rail, connected to ADC channels. |                    |
+| HRS-06 | The filtered output shall drive a speaker through an amplifier with at least 1.0 W RMS output.                                             |                    |
+| HRS-07 | A custom enclosure shall house all system components.                                                                                      |                    |
 
 ### 4. Conclusion
 
