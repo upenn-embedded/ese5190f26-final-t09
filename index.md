@@ -91,13 +91,16 @@ The two DFPlayer outputs are each passed through a low-pass RC filter, then mixe
 | SRS 01 | The system shall independently start and stop two preloaded audio tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | **Met** | Button readouts on the serial terminal confirmed start/stop on each deck.                                            |
 | SRS 02 | The system shall read two rotary potentiometers through the ADC at least 20 times per second to control the volume of each track independently.                                  | **Met** | 25 readings were logged over USART and every interval was ≤ 50 ms (about 25 Hz).                                    |
 | SRS 03 | The system shall read the linear potentiometer at least 20 times per second to adjust the relative volumes of the two tracks.                                                    | **Met** | Sampled in the same loop as SRS 02.                                                                                  |
-| SRS 04 | The system shall read IMU data through I2C at least 10 times per second to switch songs on each DFPlayer module.                                                                 | **Met** |                                                                                                                      |
+| SRS 04 | The system shall read IMU data through I2C at least 10 times per second to switch songs on each DFPlayer module.                                                                 | **Met** | Time between IMU reads was logged over USART and was 50–51 ms every time (about 20 Hz).                              |
 | SRS 05 | The system shall update its LCD at least 10 times per second to show playback status, song status, and volume levels.                                                            | **Met** |                                                                                                                      |
 | SRS 06 | The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs.                                                                      | **Met** | Debounce is done in software by checking that presses are at least 30 ms apart, with no repeated or missed triggers. |
 
 **Changes:** SRS 04 originally used the IMU to switch between normal, low-pass, and high-pass filtering. Each DFPlayer output already needed an RC filter for noise, and songs vary a lot in frequency content, so we changed the IMU to select songs instead. SRS 05 originally used an LED display. We switched to an LCD so we could show readable text about each track.
 
-<img class="single" src="image/README/1795649147771.png" alt="SRS 02/03 ADC sampling intervals">
+<div class="gallery two">
+  <figure><img src="image/README/1795649147771.png" alt="SRS 02/03 ADC sampling intervals"><figcaption>SRS 02/03: ADC sampling intervals</figcaption></figure>
+  <figure><img src="image/README/SRS-04_imu_rate.png" alt="SRS 04 IMU read intervals"><figcaption>SRS 04: IMU read intervals</figcaption></figure>
+</div>
 
 ### HRS
 
