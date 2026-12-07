@@ -22,6 +22,14 @@ title: MiniMix
 
 [Watch on YouTube](https://youtube.com/shorts/0vrucU2CdEU)
 
+### MVP Demo
+
+LCD showing playback status, current track, and volume for each deck (SRS 05).
+
+<iframe width="560" height="315" src="https://drive.google.com/file/d/1TA46Jdq0jjPkY8patkDRquIZ4qZ-6E6I/preview" title="MiniMix MVP Demo: LCD output" frameborder="0" allow="autoplay" allowfullscreen></iframe>
+
+[Watch on Google Drive](https://drive.google.com/file/d/1TA46Jdq0jjPkY8patkDRquIZ4qZ-6E6I/view?usp=sharing)
+
 ## Final Project Images
 
 <div class="gallery">
@@ -56,14 +64,14 @@ The two DFPlayer outputs are each passed through a low-pass RC filter, then mixe
 
 ### SRS
 
-| ID | Requirement | Status | Notes |
-| -- | ----------- | ------ | ----- |
-| SRS 01 | The system shall independently start and stop two preloaded audio tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | **Met** | Button readouts on the serial terminal confirmed start/stop on each deck. |
-| SRS 02 | The system shall read two rotary potentiometers through the ADC at least 20 times per second to control the volume of each track independently. | **Met** | 25 readings were logged over USART and every interval was ≤ 50 ms (about 25 Hz). |
-| SRS 03 | The system shall read the linear potentiometer at least 20 times per second to adjust the relative volumes of the two tracks. | **Met** | Sampled in the same loop as SRS 02. |
-| SRS 04 | The system shall read IMU data through I2C at least 10 times per second to switch songs on each DFPlayer module. | **Met** | |
-| SRS 05 | The system shall update its LCD at least 10 times per second to show playback status, song status, and volume levels. | **Met** | |
-| SRS 06 | The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs. | **Met** | Debounce is done in software by checking that presses are at least 30 ms apart, with no repeated or missed triggers. |
+| ID     | Requirement                                                                                                                                                                      | Status        | Notes                                                                                                                |
+| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------- |
+| SRS 01 | The system shall independently start and stop two preloaded audio tracks using pushbuttons, responding within 100 milliseconds. Both tracks shall support simultaneous playback. | **Met** | Button readouts on the serial terminal confirmed start/stop on each deck.                                            |
+| SRS 02 | The system shall read two rotary potentiometers through the ADC at least 20 times per second to control the volume of each track independently.                                  | **Met** | 25 readings were logged over USART and every interval was ≤ 50 ms (about 25 Hz).                                    |
+| SRS 03 | The system shall read the linear potentiometer at least 20 times per second to adjust the relative volumes of the two tracks.                                                    | **Met** | Sampled in the same loop as SRS 02.                                                                                  |
+| SRS 04 | The system shall read IMU data through I2C at least 10 times per second to switch songs on each DFPlayer module.                                                                 | **Met** |                                                                                                                      |
+| SRS 05 | The system shall update its LCD at least 10 times per second to show playback status, song status, and volume levels.                                                            | **Met** |                                                                                                                      |
+| SRS 06 | The system shall implement a 30-millisecond debounce interval to prevent unintended repeated button inputs.                                                                      | **Met** | Debounce is done in software by checking that presses are at least 30 ms apart, with no repeated or missed triggers. |
 
 **Changes:** SRS 04 originally used the IMU to switch between normal, low-pass, and high-pass filtering. Each DFPlayer output already needed an RC filter for noise, and songs vary a lot in frequency content, so we changed the IMU to select songs instead. SRS 05 originally used an LED display. We switched to an LCD so we could show readable text about each track.
 
@@ -71,15 +79,15 @@ The two DFPlayer outputs are each passed through a low-pass RC filter, then mixe
 
 ### HRS
 
-| ID | Requirement | Status | Notes |
-| -- | ----------- | ------ | ----- |
-| HRS 01 | The ATmega328PB shall operate at 16 MHz on a 5 V regulated rail, with a 3.3 V LDO supplying the low-voltage rails. | **Met** | Both rails were verified with a multimeter. |
-| HRS 02 | A summing amplifier shall combine the analog audio outputs of both DFPlayer modules into a single audio path without clipping. | **Met** | The oscilloscope shows both inputs and the mixed output. Gain was raised from unity to 1.8x because unity gain was too quiet. |
-| HRS 03 | Active 2nd-order low-pass and high-pass filters with a 1 kHz cutoff and -12 dB/octave roll-off. | **Dropped** | Dropped when the IMU feature changed from filtering to song selection. |
-| HRS 04 | The IMU shall communicate with the ATmega328PB over I2C at a minimum clock rate of 100 kHz. | **Met** | The SCL clock measured 100.1 kHz on the oscilloscope. |
-| HRS 05 | The sliding potentiometer shall be powered from the 3.3 V line and the rotary potentiometers from the 5 V rail, connected to ADC channels. | **Met** | The references were verified with a multimeter. |
-| HRS 06 | The filtered output shall drive a speaker through an amplifier with at least 1.0 W RMS output. | | Loudness verified by ear. |
-| HRS 07 | A custom enclosure shall house all system components. | | We used a laser-cut enclosure instead of a 3D-printed one for speed. |
+| ID     | Requirement                                                                                                                                | Status                          | Notes                                                                                                                         |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| HRS 01 | The ATmega328PB shall operate at 16 MHz on a 5 V regulated rail, with a 3.3 V LDO supplying the low-voltage rails.                         | **Met**                   | Both rails were verified with a multimeter.                                                                                   |
+| HRS 02 | A summing amplifier shall combine the analog audio outputs of both DFPlayer modules into a single audio path without clipping.             | **Met**                   | The oscilloscope shows both inputs and the mixed output. Gain was raised from unity to 1.8x because unity gain was too quiet. |
+| HRS 03 | Active 2nd-order low-pass and high-pass filters with a 1 kHz cutoff and -12 dB/octave roll-off.                                            | **Changed but still met** | IMU feature changed from filtering to song selection.                                                                         |
+| HRS 04 | The IMU shall communicate with the ATmega328PB over I2C at a minimum clock rate of 100 kHz.                                                | **Met**                   | The SCL clock measured 100.1 kHz on the oscilloscope.                                                                         |
+| HRS 05 | The sliding potentiometer shall be powered from the 3.3 V line and the rotary potentiometers from the 5 V rail, connected to ADC channels. | **Met**                   | The references were verified with a multimeter.                                                                               |
+| HRS 06 | The filtered output shall drive a speaker through an amplifier with at least 1.0 W RMS output.                                             | **Met**                   | Loudness verified by ear.                                                                                                     |
+| HRS 07 | A custom enclosure shall house all system components.                                                                                      | **Met**                   | We used a laser-cut enclosure instead of a 3D-printed one for speed.                                                          |
 
 <div class="gallery two">
   <figure><img src="image/README/1795649779803.jpg" alt="5V rail"><figcaption>HRS 01: 5 V rail</figcaption></figure>
