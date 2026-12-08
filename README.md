@@ -335,10 +335,10 @@ Instead of Motion-Controlled Filtering (SRS-04), we are pivoting to IMU-based so
 ### 2. Images
 
 **Final Demo Box:**
-![MiniMix Box](final_photos/finaldemo_box.jpeg)
+![MiniMix Box](final_photos/final_1.png)
 
 **Final Demo Circuit:**
-![MiniMix Final Circuit](final_photos/finaldemo_circuit.jpeg)
+![MiniMix Final Circuit](final_photos/final_2.png)
 
 ### 3. Results
 
@@ -404,9 +404,9 @@ HRS-05
 ### 4. Conclusion
 
 
-We designed, built, and tested MiniMix, a standalone two-deck DJ console powered by an ATmega328PB microcontroller. The console combines physical controls, including rotary potentiometers, a crossfader, and pushbuttons, with IMU tilt gestures for track selection and an SPI LCD for displaying information. This allows users to control their music directly through the hardware without needing external software. For the audio circuit, we used passive RC low-pass filters and a TLV2462CP summing amplifier with 1.8x gain to combine audio from both DFPlayer Mini modules. A separate speaker amplifier drives the audio output.
+We successfully designed, built, and tested MiniMix, a standalone two-deck DJ console powered by an ATmega328PB microcontroller. The console uses rotary potentiometers to control each deck's volume, a sliding potentiometer for crossfading, and pushbuttons to start and stop playback. We also integrated an IMU for tilt-based song selection and an SPI LCD to display playback status, track information, and volume levels. On the audio side, we used passive RC low-pass filters and a TLV2462CP summing amplifier with 1.8x gain to combine the audio from both DFPlayer Mini modules before sending it to the speaker amplifier.
 
-During development, we used sprint planning and GitHub to keep track of tasks and manage our code. We also worked in pairs and adjusted responsibilities as needed. Some of our biggest challenges were getting the IMU to work reliably and reducing noise in the audio output. We also changed our original plan, moving away from frequency filtering and focusing instead on track selection and an LCD display. Despite these changes, we completed the main features by our MVP deadline. Given more time, we would use higher-quality speakers, improve the wiring and overall layout, build a cleaner enclosure, and add features like audio filtering, digital scratching, and beat looping.
+Throughout development, we used sprint planning and GitHub to organize our work and track progress. We ran into challenges with IMU integration and audio noise, and made changes to our original design as the project developed. In particular, we shifted from motion-controlled frequency filtering to tilt-based song selection and replaced the planned LED display with an LCD. These changes helped us focus on features that worked well with our hardware and improved the overall user experience. We completed the main functionality and housed the components in a laser-cut enclosure. With more time, we would improve the speaker quality, clean up the internal wiring and layout, and explore additional features such as audio filtering, digital scratching, and beat looping.
 
 ## References
 
